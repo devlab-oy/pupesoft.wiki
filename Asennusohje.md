@@ -1,1 +1,436 @@
-... Tähän tulee kohta asennusohje ...
+# LAMP
+
+Asennusohjeet ovat Fedora Core 15 Linux jakelulle. Kattavat asennusohjeet löytyvät [Fedora Project](http://fedoraproject.org/wiki/) sivuilta. Suosittelemme, että palvelimelle asennetaan ainoastaan käyttöjärjestelmän Base -paketti.
+
+Kun installointi on valmis kirjaudutaan roottina sisään.
+
+Ensimmäiseksi kannattaa varmistaa, että kaikki oleelliset linux-työkalut ovat mukana. 
+
+	yum groupinstall base
+
+Asennuksen jälkeen suosittelemme koko järjestelmän päivittämistä
+
+	yum update
+
+Tämän jälkeen asennetaan LAMP platformi sekä muut tarvittavati/hyödylliset sovellukset palvelimellesi
+
+	yum install httpd mod_ssl php php-mysql php-gd php-pear php-mbstring php-xml \
+	mysql mysql-server mysqltuner perl ImageMagick barcode gnupg a2ps sendmail-cf \
+	denyhosts ntp cups git yum-plugin-fastestmirror pbzip2 ncftp system-config-printer \
+	xorg-x11-xauth php-ZendFramework-Pdf
+
+Jos käytössä on Windowsjako-tulostimia, niin tarvitsemme myös Samba paketit
+
+	yum install samba samba-client
+
+Palvelut tulee laittaa käynnistymään automaattisesi koneen bootin yhteydessä. Niitä voi käydä ruksailemassa `ntsysv` -ohjelmalla. Fedora oletukset tulee jättää päälle, lisäksi pitää varmistaa, että seuraavat palvelut on päällä:
+
+	cups
+	denyhosts
+	httpd
+	mysqld
+	sshd
+
+Seuraavaksi konfiguroidaan palomuuri.
+
+	system-config-firewall-tui
+	
+Huolehdi että Firewall on enabled. Tämän jälkeen valitse Customize. Seuraavat palvelut kannattaa jättää päälle:
+
+	SSH
+	Secure WWW (HTTPS)
+	WWW (HTTP)
+
+Tämän jälkeen paina Forward ja Close. Hyväksy ja tallenna muutokset.
+
+Parannetaan SSH:n turvallisuutta editoimalla tiedostoa sshd_config
+
+	nano /etc/ssh/sshd_config
+	
+Sallitaan kirjautuminen vain valikoiduille käyttäjille (esim. joni, juppe ja sami). Kirjoita viimeiselle tyhjälle riville:
+	
+	AllowUsers joni juppe sami
+
+Muutetaan hieman httpd.conf-tiedoston parametrejä Pupesoftin käyttöä varten:
+
+	nano /etc/httpd/conf/httpd.conf
+
+Etsitään sieltä segmentti `<Directory "/var/www/html">` ja sen alta rivi `AllowOverride None` ja muutetaan se muotoon:
+
+	AllowOverride Options
+
+MySQL kannattaa optimoida omaan käyttöön. Tähän voi käyttää esimerkiksi Fedoran mukana olevaa `mysqltuner` -ohjelmaa. Parametrit muutetaan my.cnf tiedostoon:
+
+	nano /etc/my.cnf
+	
+Parametrit kannattaa säätää oman tarpeen mukaan. Tässä yksi esimerkki:
+
+	[mysqld]
+	default-storage-engine   = myisam
+	innodb                   = off
+	socket                   = /var/lib/mysql/mysql.sock
+	log-bin                  = /var/lib/mysql/mysql-bin
+	datadir                  = /var/lib/mysql
+	expire_logs_days         = 1
+	server-id                = 1
+	max_connections          = 30
+	wait_timeout             = 600
+	interactive_timeout      = 600
+	key_buffer               = 500M
+	max_allowed_packet       = 20M
+	group_concat_max_len     = 100000
+	table_cache              = 1536
+	sort_buffer_size         = 4M
+	read_buffer_size         = 4M
+	read_rnd_buffer_size     = 2M
+	myisam_sort_buffer_size  = 64M
+	thread_cache_size        = 16
+	thread_concurrency       = 4
+	open_files_limit         = 4096
+	join_buffer_size         = 3M
+	tmp_table_size           = 64M
+	max_heap_table_size      = 64M
+	query_cache_size         = 256M
+	query_cache_limit        = 2M
+	slow_query_log           = on
+	slow_query_log_file      = /var/lib/mysql/mysqld-slow.log
+
+Järjestelmän root-käyttäjän viestit kannattaa ohjata omaan sähköpostiosoitteeseen. Ensimmäiselle riville kirjoitetaan sähköpostiosoite jonne viestit halutaan.
+
+	nano /root/.forward
+	restorecon -vr /root/.forward
+
+Denyhostsin varoitukset kannattanee disabloida, niitä voi tulla paljon. Editoidaan denyhosts.conf tiedostoa. Etsitään rivi: `ADMIN_EMAIL = root` ja lisätään rivin alkuun #-merkki.
+
+	nano /etc/denyhosts.conf
+
+Konfiguroidaan palvelin sähköpostien lähetystä varten. Lisätään aluksi palvelimen hostname hosts-tiedoston alkuun, ensimmäiselle riville 127.0.0.1 -osoitteen jälkeen.
+
+	nano /etc/hosts
+
+Varmistetaan, että sama hostname on palvelimella asetettuna
+
+	nano /etc/sysconfig/network
+
+Lisätään apache käyttäjä luotetuksi lähettäjäksi, lisäämällä se trusted-users tiedostoon
+
+	nano /etc/mail/trusted-users
+	setsebool -P httpd_can_sendmail=1
+	
+Päivitetään sendmail.mc tiedostoon oikea smtp-palvelin
+
+	nano /etc/mail/sendmail.mc
+
+Etsitään tiedostosta rivi: `dnl define('SMART_HOST', 'smtp.your.provider')dnl` ja poistetaan alusta kommenttimerkki sekä muutetaan riville oman operaattorin SMTP palvelimen tiedot. Jolloin rivi näyttää esimerkiksi tältä:
+
+	define(`SMART_HOST', `smtp.welho.com')dnl
+
+Sen jälkeen päivitetään mail-palvelimen configuraatiot ajamalla komento:
+
+	/etc/mail/make
+	
+Käynnistetään MySQL ja tehdään siitä tietoturvallinen. Vastataan kaikkiin kysymyksiin Yes ja syötetään haluttu MySQL root käyttäjän salasana. 
+
+	service mysqld start
+	mysql_secure_installation
+
+Kirjaudutaan MySQL:lään sisään, annetaan seuraavat komennot:
+
+	mysql -u root -p mysql
+	create database pupesoft;
+	grant all on pupesoft.* to 'pupesoft'@'localhost' identified by 'salasana';
+	grant reload, replication client on *.* to 'pupesoft'@'localhost';
+	flush privileges;
+	exit
+
+Asennetaan Excel-kirjasto. Pupesoft käyttää Excel-tiedostojen luontiin [Spreadsheet\_Excel\_Writer](http://pear.php.net/package/Spreadsheet_Excel_Writer)- ja [OLE](http://pear.php.net/package/OLE)-kirjastoa.
+
+Kirjastot asennetaan pear ohjelman avulla:
+
+	pear config-set preferred_state beta
+	pear install OLE
+	pear install Spreadsheet_Excel_Writer
+	pear config-set preferred_state stable
+
+Seuraavaksi tehdään cron-ajastukset. Suosittelemme, että ajastukset laitetaan käynnistymään klo 23:00. Avataan crontab-tiedosto komentorivillä
+
+	nano /etc/crontab
+
+Kirjoita seuraavat rivit crontab-tiedoston loppuun:
+
+	01 * * * * root run-parts /etc/cron.hourly
+	00 23 * * * root run-parts /etc/cron.daily
+	22 4 * * 0 root run-parts /etc/cron.weekly
+	42 4 1 * * root run-parts /etc/cron.monthly
+
+Anacron poistetaan käytöstä siten, että /etc/anacrontab tiedostosta poistetaan kaikki jobit ja poistetaan anacronin käyttämät tiedostot:
+
+	nano /etc/anacrontab
+	rm -f /etc/cron.hourly/0anacron /etc/cron.d/0hourly
+
+Nyt olemme saaneet LAMP ympäristön onnistuneesti asennettua!
+
+# Pupesoft
+
+Haetaan uusin versio Pupesoftista. Komentoriviltä:
+
+ 	git clone git@github.com:devlab-oy/pupesoft.git /var/www/html/pupesoft/
+
+Haetaan referenssitietokanta sekä alkudata:
+
+	wget -q http://www.devlab.fi/softa/referenssitietokantakuvaus.sql http://www.devlab.fi/softa/referenssidata.sql
+
+Alkudata luo sinulle demo-yrityksen. Mikäli haluat muuttaa yrityksen tunnusta alkudatasta onnistuu se helposti sed-komennolla komentoriviltä:
+
+	sed -i "s|'demo'|'joni'|g" referenssidata.sql
+
+Luetaan tietokannan kuvaus sekä alkudata sisään tietokantaan:
+
+	mysql -u kayttajanimi --password=salasana pupesoft < referenssitietokantakuvaus.sql
+	mysql -u kayttajanimi --password=salasana pupesoft < referenssidata.sql
+
+Lopuksi luodaan ohjelman vaatima salasanatiedosto:
+
+	nano /var/www/html/pupesoft/inc/salasanat.php
+
+Kopioi seuraava teksti salasanat.php tiedostoon ja anna muuttujille asennukseesi sopivat arvot. (Huomaa, että palvelinpolussa pitää olla viimeinen kauttaviiva, jotta homma toimii!)
+
+	<?php
+
+	date_default_timezone_set('Europe/Helsinki');
+
+	$dbhost   = 'mysqlpalvelin';
+	$dbuser   = 'mysqlkayttaja';
+	$dbpass   = 'mysqlsalasana';
+	$dbkanta  = 'pupesoft';
+
+	$palvelin = 'http://www.palvelin.com/pupesoft/';
+
+	if (isset($_SERVER['SERVER_PORT']) and $_SERVER['SERVER_PORT'] == '443') {
+		$palvelin = 'https://www.palvelin.com/pupesoft/';              
+	}
+
+Hoidetaan tiedostojen oikeudet kuntoon:
+
+	chown -R root:apache /var/www/html/pupesoft
+	chmod -R 750 /var/www/html/pupesoft
+	chmod 770 /var/www/html/pupesoft/dataout /var/www/html/pupesoft/datain
+	chcon -R -t httpd_sys_content_t /var/www/html/pupesoft
+	chcon -R -t httpd_sys_script_rw_t /var/www/html/pupesoft/dataout /var/www/html/pupesoft/datain
+
+Laitetaan Pupen ajastetut toiminnot päälle. Kopioidaan pupesoft.sh tiedosto cron.daily-hakemistoon ja annetaan sille execute oikeudet.  Tehdään vielä backup dirikka. Sitten muokataan tiedostoa:
+
+	cp /var/www/html/pupesoft/pupesoft.sh /etc/cron.daily
+	chmod +x /etc/cron.daily/pupesoft.sh
+	mkdir -p /backup/pupesoft-backup
+	chmod -R 770 /backup
+	nano /etc/cron.daily/pupesoft.sh
+
+Tarkista, että seuraavien muuttujien arvot ovat oikein:
+
+	# Pupesoft asennuksen tiedot
+	POLKU="/var/www/html/pupesoft/"
+	YHTIO="demo"
+
+	# Pupesoft varmistuksen tiedot
+	BACKUPDIR="/backup/pupesoft-backup"
+	BACKUPDB="pupesoft"
+	BACKUPUSER="pupe"
+	BACKUPPASS="pupe1"
+	BACKUPSAVEDAYS="30"
+
+Asennus on valmis!
+
+Pääset sisään järjestelmään sisään osoitteesta **http://www.palvelin.com/pupesoft** käyttäjätunnuksella **admin**. Salasana on **1234**.
+
+# Pupesoftin päivitys
+
+Pupesoftin voit päivittää uusimpaan versioon komentoriviltä:
+	
+	sh /var/www/html/pupesoft/svn-pupeen.sh
+
+# Apache SSL asennus
+
+Siirretään sertifikaattitiedostot SCP:llä palvelimelle:
+
+	scp devlab.fi.crt devlab.fi.key gd_bundle.crt user@palvelin.com:
+	
+Tehdään sertifikaattitiedostoille hakemisto ja laitetaan sen oikeudet
+
+	mkdir /etc/godaddy
+	mv devlab.fi.crt devlab.fi.key gd_bundle.crt /etc/godaddy/
+	chown root: /etc/godaddy/*
+	chmod 600 /etc/godaddy/*
+
+Editoidaan ssl.conf
+
+	nano /etc/httpd/conf.d/ssl.conf
+
+Muokataan seuraavat rivit
+
+	SSLCertificateFile    /etc/godaddy/devlab.fi.crt
+	SSLCertificateKeyFile /etc/godaddy/devlab.fi.key
+	SSLCACertificateFile  /etc/godaddy/gd_bundle.crt
+
+Editoidaan httpd.conf
+
+	nano /etc/httpd/conf/httpd.conf
+
+Lisätään Virtual hostit filen loppuun
+
+	NameVirtualHost 10.0.0.26:80
+	NameVirtualHost 10.0.0.26:443
+
+	<VirtualHost 10.0.0.26:443>
+		SSLEngine on
+		ServerName palvelin.devlab.fi
+		DocumentRoot /var/www/html/pupesoft
+		CustomLog    /var/log/httpd/pupesoft_access_log combined
+		ErrorLog     /var/log/httpd/pupesoft_error_log
+
+		SSLCertificateFile	    /etc/godaddy/devlab.fi.crt
+		SSLCertificateKeyFile   /etc/godaddy/devlab.fi.key
+		SSLCertificateChainFile /etc/godaddy/gd_bundle.crt
+
+		<Directory "/var/www/html/pupesoft">
+			AuthName Pupesoft
+			AuthType Basic
+			AuthUserFile /var/www/users
+			Require valid-user
+			Order allow,deny
+			Allow from 10.0.0
+			Satisfy any
+		</Directory>
+	</VirtualHost>
+
+	<VirtualHost 10.0.0.26:80>
+		ServerName 10.0.0.26.2
+		DocumentRoot /var/www/html/pupesoft
+		CustomLog    /var/log/httpd/pupesoft_access_log combined
+		ErrorLog     /var/log/httpd/pupesoft_error_log
+	</VirtualHost>
+
+Tehdään käyttäjätunnus palvelimelle
+
+	openssl rand -base64 21                    # generoidaan hyvä salasana
+	htpasswd -c /var/www/users käyttäjätunnus
+
+Käynnitestetään apache uudestaan
+	
+	service httpd restart
+
+# MySQL Replikoinnin Asennus
+
+Aluksi asenna Slave-koneeseen sama MySQL versio kuin Master-koneessa.
+
+Sammuta Master-koneen MySQL komentoriviltä:
+
+	service mysqld stop
+
+Lisää Master-koneen /etc/my.cnf tiedostoon seuraavat rivit [mysqld] -osion alle:
+
+	log-bin
+	server-id = 1
+
+Tee Slave-koneelle Pupesoft-tietokanta:
+
+	create database pupesoft
+
+Sammuta Slave-koneen MySQL komentoriviltä:
+
+	service mysqld stop
+
+Lisää Slave-koneen /etc/my.cnf tiedostoon seuraavat rivit [mysqld] -osion alle:
+
+	log-bin
+	server-id = 2
+	replicate-do-db=pupesoft
+
+Starttaa Master-koneen MySQL ja anna käyttöoikeudet Slave-koneelle. Korvaa kayttaja, salasana ja hostname sopivilla arvoilla.
+
+	grant replication slave on *.* to 'kayttaja'@'hostname' identified by 'salasana';
+
+Oikeudet otetaan käyttöön Master-koneella komennolla:
+
+	flush privileges;
+
+Lukitaan Master tietokanta, jotta saadaan tietokanta kopioitua:
+
+	flush tables with read lock;
+
+Kopioidaan Master-koneen tietokanta Slave-koneelle käyttäen scp komentoa:
+
+	scp /var/lib/mysql/pupesoft/* root@slave:/var/lib/mysql/pupesoft
+
+Katsotaan Master-tietokannan tila:
+
+	show master status;
+
+Tästä pitää ottaa talteen tiedostonimi sekä tietokannan positio. esim; tiedosto: master-bin.006 ja positio: 96150
+
+Vapautetaan Masteri-tietokannat
+
+	unlock tables;
+
+Muuta Slave-tietokannan oikeudet oikeiksi:
+
+	chown mysql: /var/lib/mysql/pupesoft/*
+
+Starttaa Slave-koneen MySQL:
+
+	service mysqld start
+
+Anna Slave-koneelle seuraava MySQL käsky, johon tulee Master-koneen osoite, aikeisemmin tekemäsi käyttäjän tiedot sekä MASTER\_LOG\_FILE:n arvo korvataan tiedostonimellä ja MASTER\_LOG\_POS:n arvo korvataan positiolla:
+
+	change master to MASTER_HOST='hostname', MASTER_USER='kayttaja', MASTER_PASSWORD='salasana', MASTER_LOG_FILE='master-bin.006', MASTER_LOG_POS=96150;
+
+Sen jälkeen käynnistetään Slave komennolla:
+
+	start slave;
+
+# GNUPG salauksen asentaminen
+
+**HUOM! GNUPG-ohjelmisto tarvitaan vain, jos aiot käyttää tullin sähköistä ASCII-instrastat palvelua.**
+
+Aluksi hommataan vastaanottajan public-key. Tässä tapauksessa ascii muotoinen tekstitiedosto testkey.ascii. Se importataan keyringiin kirjoittamalla roottina:
+
+	gpg --import testkey.ascii
+
+Tämän komennon palautuksesta pitää ottaa talteen public keyn nimi "-merkkien välistä. Sen avulla enkoodataan viestit. Sitten pitää alkaa luottamaan tähän avaimeen, että joka kerta ei varoitella asiasta. Roottina kirjoitetaan:
+
+	gpg --edit-key "pgp-testkey Customs Finland <test.ascii.intra@tulli.fi>"
+
+	Command> trust
+
+	1 = Don't know
+	2 = I do NOT trust
+	3 = I trust marginally
+	4 = I trust fully
+	5 = I trust ultimately
+	m = back to the main menu
+
+	Your decision? 5
+	Do you really want to set this key to ultimate trust? yes
+
+	Command> quit
+
+Sitten ollaan valmiita enkoodaamaan viestejä, toiminnallisuus kannattaa testata enkoodaamalla joku testifile.txt promptilta:
+
+	gpg -e -r "pgp-testkey Customs Finland <test.ascii.intra@tulli.fi>" testifile.txt
+
+Varmistetaan, että onnistui
+
+	[root@devlab root]# ls -la testifile.txt.gpg
+	-rw-r--r--    1 root     root          571 Jul  1 09:00 testifile.txt.gpg
+	[root@devlab root]#
+
+Sen jälkeen pitää muokata vähän tämän dirikan oikeuksia, että voidaan käyttää avaimia PHP:stä. Eli roottina:
+
+	cd /root
+	chmod o+x .
+	chmod 777 .gnupg
+	cd .gnupg
+	chmod 666 trustdb.gpg
+	chmod 604 secring.gpg
+	chmod 604 random_seed
+	chmod 644 pubring.gpg
