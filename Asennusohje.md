@@ -1,4 +1,4 @@
-# LAMP
+## LAMP
 
 Asennusohjeet ovat Fedora Core 15 Linux jakelulle. Kattavat asennusohjeet löytyvät [Fedora Project](http://fedoraproject.org/wiki/) sivuilta. Suosittelemme, että palvelimelle asennetaan ainoastaan käyttöjärjestelmän Base -paketti.
 
@@ -170,7 +170,7 @@ Anacron poistetaan käytöstä siten, että /etc/anacrontab tiedostosta poisteta
 
 Nyt olemme saaneet LAMP ympäristön onnistuneesti asennettua!
 
-# Pupesoft
+## Pupesoft
 
 Haetaan uusin versio Pupesoftista. Komentoriviltä:
 
@@ -243,13 +243,13 @@ Asennus on valmis!
 
 Pääset sisään järjestelmään sisään osoitteesta **http://www.palvelin.com/pupesoft** käyttäjätunnuksella **admin**. Salasana on **1234**.
 
-# Pupesoftin päivitys
+## Pupesoftin päivitys
 
 Pupesoftin voit päivittää uusimpaan versioon komentoriviltä:
 	
 	sh /var/www/html/pupesoft/svn-pupeen.sh
 
-# Apache SSL asennus
+## Apache SSL asennus
 
 Siirretään sertifikaattitiedostot SCP:llä palvelimelle:
 
@@ -319,7 +319,7 @@ Käynnitestetään apache uudestaan
 	
 	service httpd restart
 
-# MySQL Replikoinnin Asennus
+## MySQL Replikoinnin Asennus
 
 Aluksi asenna Slave-koneeseen sama MySQL versio kuin Master-koneessa.
 
@@ -388,7 +388,7 @@ Sen jälkeen käynnistetään Slave komennolla:
 
 	start slave;
 
-# GNUPG salauksen asentaminen
+## GNUPG salauksen asentaminen
 
 **HUOM! GNUPG-ohjelmisto tarvitaan vain, jos aiot käyttää tullin sähköistä ASCII-instrastat palvelua.**
 
