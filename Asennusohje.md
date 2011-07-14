@@ -174,7 +174,7 @@ Nyt olemme saaneet LAMP ympäristön onnistuneesti asennettua!
 
 Haetaan uusin versio Pupesoftista. Komentoriviltä:
 
- 	git clone git@github.com:devlab-oy/pupesoft.git /var/www/html/pupesoft/
+ 	git clone git://github.com/devlab-oy/pupesoft.git /var/www/html/pupesoft/
 
 Haetaan referenssitietokanta sekä alkudata:
 
