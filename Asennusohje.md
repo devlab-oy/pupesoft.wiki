@@ -1,6 +1,6 @@
 ## LAMP
 
-Asennusohjeet ovat Fedora Core 15 Linux jakelulle. Kattavat asennusohjeet löytyvät [Fedora Project](http://fedoraproject.org/wiki/) sivuilta. Suosittelemme, että palvelimelle asennetaan ainoastaan käyttöjärjestelmän Base -paketti.
+Asennusohjeet ovat Fedora Core 15 Linux jakelulle. Kattavat asennusohjeet löytyvät [Fedora Project](http://docs.fedoraproject.org) sivuilta. Suosittelemme, että palvelimelle asennetaan ainoastaan käyttöjärjestelmän Base -paketti.
 
 Kun installointi on valmis kirjaudutaan roottina sisään.
 
