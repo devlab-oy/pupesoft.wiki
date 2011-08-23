@@ -104,10 +104,6 @@ Denyhostsin varoitukset kannattanee disabloida, niitä voi tulla paljon. Editoid
 
 	nano /etc/denyhosts.conf
 
-Logwatchin pävittäiset sähköpostit voidaan haluttaessa disabloida poistamalla dailyemail käytöstä. Editoidaan logwatch.conf tiedostoa. Etsitään rivi `DailyReport = No` ja poistetaan rivin alusta #-merkki.
-
-	nano /usr/share/logwatch/default.conf/logwatch.conf
-
 Konfiguroidaan palvelin sähköpostien lähetystä varten. Lisätään aluksi palvelimen hostname hosts-tiedoston alkuun, ensimmäiselle riville 127.0.0.1 -osoitteen jälkeen.
 
 	nano /etc/hosts
