@@ -51,6 +51,10 @@ Sallitaan kirjautuminen vain valikoiduille käyttäjille (esim. joni, juppe ja s
 	
 	AllowUsers joni juppe sami
 
+Poistetaan selinux käytöstä, varmistetaan että SELINUX rivillä lukee `SELINUX=disabled`
+
+	nano /etc/sysconfig/selinux 
+
 Muutetaan hieman httpd.conf-tiedoston parametrejä Pupesoftin käyttöä varten:
 
 	nano /etc/httpd/conf/httpd.conf
