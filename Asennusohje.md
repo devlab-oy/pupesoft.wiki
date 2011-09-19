@@ -145,9 +145,10 @@ Kirjaudutaan MySQL:lään sisään, annetaan seuraavat komennot:
 
 Asennetaan Excel-kirjasto. Pupesoft käyttää Excel-tiedostojen luontiin ja lukemiseen [PHPExcel](http://www.phpexcel.net/) kirjastoa.
 
-Vanhat [Spreadsheet\_Excel\_Writer](http://pear.php.net/package/Spreadsheet_Excel_Writer)- ja [OLE](http://pear.php.net/package/OLE)-kirjastot ovat myös toistaiseksi käytössä.
+(Vanhat [Spreadsheet\_Excel\_Writer](http://pear.php.net/package/Spreadsheet_Excel_Writer)- ja [OLE](http://pear.php.net/package/OLE)-kirjastot ovat myös toistaiseksi käytössä.)
 
 Kirjastot asennetaan pear ohjelman avulla:
+	
 	pear channel-discover pear.pearplex.net
 	pear install pearplex/PHPExcel
 
