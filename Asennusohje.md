@@ -132,6 +132,7 @@ Etsitään tiedostosta rivi: `dnl define('SMART_HOST', 'smtp.your.provider')dnl`
 Sen jälkeen päivitetään mail-palvelimen configuraatiot ajamalla komento:
 
 	/etc/mail/make
+	service sendmail restart
 	
 Käynnistetään MySQL ja tehdään siitä tietoturvallinen. Vastataan kaikkiin kysymyksiin Yes ja syötetään haluttu MySQL root käyttäjän salasana. 
 
