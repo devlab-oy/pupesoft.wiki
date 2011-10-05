@@ -233,7 +233,7 @@ Laitetaan Pupen ajastetut toiminnot päälle. Kopioidaan pupesoft.sh tiedosto cr
 
 	cp /var/www/html/pupesoft/pupesoft.sh /etc/cron.daily
 	chmod +x /etc/cron.daily/pupesoft.sh
-	mkdir -p /backup/pupesoft-backup
+	mkdir -p /backup/yhtio-backup
 	chmod -R 770 /backup
 	nano /etc/cron.daily/pupesoft.sh
 
@@ -244,7 +244,7 @@ Tarkista, että seuraavien muuttujien arvot ovat oikein:
 	YHTIO="demo"
 
 	# Pupesoft varmistuksen tiedot
-	BACKUPDIR="/backup/pupesoft-backup"
+	BACKUPDIR="/backup/yhtio-backup"
 	BACKUPDB="pupesoft"
 	BACKUPUSER="pupe"
 	BACKUPPASS="pupe1"
