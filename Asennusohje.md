@@ -144,7 +144,7 @@ Kirjaudutaan MySQL:lään sisään, annetaan seuraavat komennot:
 	mysql -u root -p mysql
 	create database pupesoft;
 	grant all on pupesoft.* to 'pupesoft'@'localhost' identified by 'salasana';
-	grant reload, replication client on *.* to 'pupesoft'@'localhost';
+	grant reload, replication client on *.* to 'pupesoft'@'localhost' identified by 'salasana';
 	flush privileges;
 	exit
 
@@ -357,9 +357,9 @@ Lisää Slave-koneen /etc/my.cnf tiedostoon seuraavat rivit [mysqld] -osion alle
 	server-id = 2
 	replicate-do-db=pupesoft
 
-Starttaa Master-koneen MySQL ja anna käyttöoikeudet Slave-koneelle. Korvaa kayttaja, salasana ja hostname sopivilla arvoilla.
+Starttaa Master-koneen MySQL ja anna käyttöoikeudet Slave-koneelle. Korvaa käyttäjä, salasana ja hostname sopivilla arvoilla.
 
-	grant replication slave on *.* to 'kayttaja'@'hostname' identified by 'salasana';
+	grant replication slave on *.* to 'kayttaja'@'slave_hostname' identified by 'salasana';
 
 Oikeudet otetaan käyttöön Master-koneella komennolla:
 
@@ -393,11 +393,15 @@ Starttaa Slave-koneen MySQL:
 
 Anna Slave-koneelle seuraava MySQL käsky, johon tulee Master-koneen osoite, aikeisemmin tekemäsi käyttäjän tiedot sekä MASTER\_LOG\_FILE:n arvo korvataan tiedostonimellä ja MASTER\_LOG\_POS:n arvo korvataan positiolla:
 
-	change master to MASTER_HOST='hostname', MASTER_USER='kayttaja', MASTER_PASSWORD='salasana', MASTER_LOG_FILE='master-bin.006', MASTER_LOG_POS=96150;
+	change master to MASTER_HOST='master_hostname', MASTER_USER='kayttaja', MASTER_PASSWORD='salasana', MASTER_LOG_FILE='master-bin.006', MASTER_LOG_POS=96150;
 
 Sen jälkeen käynnistetään Slave komennolla:
 
 	start slave;
+
+Luodaan tarvittavat käyttöoikeudet, jotta Pupesta voi tehdä selectejä slave-kantaan:
+	grant select on pupesoft.* to 'pupesoft_slave'@'pupe_hostname' identified by 'salasana';
+	grant replication client on *.* to 'pupesoft_slave'@'pupe_hostname' identified by 'salasana';
 
 ## GNUPG salauksen asentaminen
 
