@@ -400,6 +400,7 @@ Sen jälkeen käynnistetään Slave komennolla:
 	start slave;
 
 Luodaan tarvittavat käyttöoikeudet, jotta Pupesta voi tehdä selectejä slave-kantaan:
+
 	grant select on pupesoft.* to 'pupesoft_slave'@'pupe_hostname' identified by 'salasana';
 	grant replication client on *.* to 'pupesoft_slave'@'pupe_hostname' identified by 'salasana';
 
