@@ -14,7 +14,7 @@ Asennuksen jälkeen suosittelemme koko järjestelmän päivittämistä
 
 Tämän jälkeen asennetaan LAMP platformi sekä muut tarvittavati/hyödylliset sovellukset palvelimellesi
 
-	yum install httpd mod_ssl php php-mysql php-gd php-pear php-mbstring php-xml \
+	yum install httpd mod_ssl php php-mysql php-gd php-pear php-mbstring php-xml php-soap \
 	mysql mysql-server mysqltuner perl ImageMagick barcode gnupg a2ps sendmail-cf \
 	denyhosts ntp cups git yum-plugin-fastestmirror pbzip2 ncftp system-config-printer \
 	xorg-x11-xauth php-ZendFramework-Pdf
