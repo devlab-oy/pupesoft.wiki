@@ -212,7 +212,6 @@ Kopioi seuraava teksti salasanat.php tiedostoon ja anna muuttujille asennukseesi
 	<?php
 
 	date_default_timezone_set('Europe/Helsinki');
-	mysql_set_charset("latin1");
 
 	$dbhost   = 'mysqlpalvelin';
 	$dbuser   = 'mysqlkayttaja';
