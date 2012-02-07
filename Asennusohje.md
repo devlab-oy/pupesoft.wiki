@@ -145,7 +145,7 @@ Käynnistetään MySQL ja tehdään siitä tietoturvallinen. Vastataan kaikkiin 
 Kirjaudutaan MySQL:lään sisään, annetaan seuraavat komennot:
 
 	mysql -u root -p mysql
-	create database pupesoft;
+	create database pupesoft default character set latin1;
 	grant all on pupesoft.* to 'pupesoft'@'localhost' identified by 'salasana';
 	grant reload, replication client on *.* to 'pupesoft'@'localhost' identified by 'salasana';
 	flush privileges;
@@ -212,6 +212,7 @@ Kopioi seuraava teksti salasanat.php tiedostoon ja anna muuttujille asennukseesi
 	<?php
 
 	date_default_timezone_set('Europe/Helsinki');
+	mysql_set_charset("latin1");
 
 	$dbhost   = 'mysqlpalvelin';
 	$dbuser   = 'mysqlkayttaja';
