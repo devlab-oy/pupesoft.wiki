@@ -101,6 +101,7 @@ Parametrit kannattaa säätää oman tarpeen mukaan. Tässä yksi esimerkki:
 	query_cache_limit        = 2M
 	slow_query_log           = on
 	slow_query_log_file      = /var/lib/mysql/mysqld-slow.log
+	query_cache_wlock_invalidate = TRUE
 
 Järjestelmän root-käyttäjän viestit kannattaa ohjata omaan sähköpostiosoitteeseen. Ensimmäiselle riville kirjoitetaan sähköpostiosoite jonne viestit halutaan.
 
