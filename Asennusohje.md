@@ -28,7 +28,7 @@ Jos käytössä on Pupesoftin laajennettu logostiikkaprosessi, niin tarvitsemme 
 	yum install php-devel
 	pecl channel-update pecl.php.net
 	pecl install stats
-	Lisätään "extension=stats.so" php.ini tiedostoon
+	Lisätään rivi "extension=stats.so" php.ini tiedostoon
 
 Palvelut tulee laittaa käynnistymään automaattisesi koneen bootin yhteydessä. Niitä voi käydä ruksailemassa `ntsysv` -ohjelmalla. Fedora oletukset tulee jättää päälle, lisäksi pitää varmistaa, että seuraavat palvelut on päällä:
 
