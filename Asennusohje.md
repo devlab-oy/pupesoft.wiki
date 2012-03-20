@@ -23,6 +23,13 @@ Jos käytössä on Windowsjako-tulostimia, niin tarvitsemme myös Samba paketit
 
 	yum install samba samba-client
 
+Jos käytössä on Pupesoftin laajennettu logostiikkaprosessi, niin tarvitsemme myös seuraavat paketit/laajennukset:
+
+	yum install php-devel
+	pecl channel-update pecl.php.net
+	pecl install stats
+	Lisätään "extension=stats.so" php.ini tiedostoon
+
 Palvelut tulee laittaa käynnistymään automaattisesi koneen bootin yhteydessä. Niitä voi käydä ruksailemassa `ntsysv` -ohjelmalla. Fedora oletukset tulee jättää päälle, lisäksi pitää varmistaa, että seuraavat palvelut on päällä:
 
 	cups
