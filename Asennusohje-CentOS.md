@@ -8,7 +8,8 @@ Asennuksen jälkeen suosittelemme koko järjestelmän päivittämistä
 
 	yum update
 
-Asennetaan seuraavat paketit
+Asennetaan tarvittavat paketit
+	
 	yum install nano ntp ntpdate ntsysv openssh-clients prelink rdate rsync \
 	system-config-firewall-tui system-config-network-tui tmpwatch traceroute \ 
 	unzip wget yum-plugin-security yum-utils zip
