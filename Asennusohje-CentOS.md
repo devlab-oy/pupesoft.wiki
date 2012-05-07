@@ -12,7 +12,7 @@ Asennetaan tarvittavat paketit
 	
 	yum install nano ntp ntpdate ntsysv openssh-clients prelink rdate rsync \
 	system-config-firewall-tui system-config-network-tui tmpwatch traceroute \ 
-	unzip wget yum-plugin-security yum-utils zip
+	unzip wget yum-plugin-security yum-utils zip sendmail
 
 
 Tämän jälkeen asennetaan LAMP platformi sekä muut tarvittavati/hyödylliset sovellukset palvelimellesi
@@ -40,7 +40,7 @@ Jos käytössä on Windowsjako-tulostimia, niin tarvitsemme myös Samba paketit
 
 Jos käytössä on Pupesoftin laajennettu logostiikkaprosessi, niin tarvitsemme myös seuraavat paketit/laajennukset:
 
-	yum install php-devel
+	yum install php-devel gcc
 	pecl channel-update pecl.php.net
 	pecl install stats
 	Lisätään rivi "extension=stats.so" php.ini tiedostoon
