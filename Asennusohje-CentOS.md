@@ -1,4 +1,4 @@
-## HUOM: Nämä ohjeet ovat vielä keskeseräiset!
+## HUOM: Nämä ohjeet ovat vielä keskeneräiset!
 
 Asennusohjeet ovat CentOS 6.2 Linux jakelulle. Kattavat asennusohjeet löytyvät [CentOS](http://www.centos.org/docs/5/html/5.2/Installation_Guide/) sivuilta. Suosittelemme, että palvelimelle asennetaan ainoastaan käyttöjärjestelmän Minimal-paketti.
 
