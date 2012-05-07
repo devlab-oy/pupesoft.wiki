@@ -1,0 +1,33 @@
+## LAMP
+
+Asennusohjeet ovat CentOS 6.2 Linux jakelulle. Kattavat asennusohjeet löytyvät [CentOS](http://www.centos.org/docs/5/html/5.2/Installation_Guide/) sivuilta. Suosittelemme, että palvelimelle asennetaan ainoastaan käyttöjärjestelmän Minimal-paketti.
+
+Kun installointi on valmis kirjaudutaan roottina sisään.
+
+Asennuksen jälkeen suosittelemme koko järjestelmän päivittämistä
+
+	yum update
+
+Asennetaan seuraavat paketit
+	yum install nano ntp ntpdate ntsysv openssh-clients prelink rdate rsync \
+	system-config-firewall-tui system-config-network-tui tmpwatch traceroute \ 
+	unzip wget yum-plugin-security yum-utils zip
+
+
+Tämän jälkeen asennetaan LAMP platformi sekä muut tarvittavati/hyödylliset sovellukset palvelimellesi
+
+	yum install httpd mod_ssl php php-mysql php-gd php-pear php-mbstring php-xml php-soap \
+	mysql mysql-server mysqltuner perl ImageMagick barcode gnupg a2ps sendmail-cf \
+	denyhosts ntp cups git yum-plugin-fastestmirror pbzip2 ncftp system-config-printer \
+	xorg-x11-xauth php-ZendFramework-Pdf gnumeric ncftp mcrypt ghostscript
+
+Jos käytössä on Windowsjako-tulostimia, niin tarvitsemme myös Samba paketit
+
+	yum install samba samba-client
+
+Jos käytössä on Pupesoftin laajennettu logostiikkaprosessi, niin tarvitsemme myös seuraavat paketit/laajennukset:
+
+	yum install php-devel
+	pecl channel-update pecl.php.net
+	pecl install stats
+	Lisätään rivi "extension=stats.so" php.ini tiedostoon
