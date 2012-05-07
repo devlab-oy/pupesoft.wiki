@@ -40,7 +40,7 @@ Jos käytössä on Windowsjako-tulostimia, niin tarvitsemme myös Samba paketit
 
 Jos käytössä on Pupesoftin laajennettu logostiikkaprosessi, niin tarvitsemme myös seuraavat paketit/laajennukset:
 
-	yum install php-devel gcc
+	yum install php-devel gcc make
 	pecl channel-update pecl.php.net
 	pecl install stats
 	Lisätään rivi "extension=stats.so" php.ini tiedostoon
