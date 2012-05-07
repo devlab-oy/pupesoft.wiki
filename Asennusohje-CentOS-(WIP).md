@@ -1,4 +1,4 @@
-## LAMP
+## HUOM: Nämä ohjeet ovat vielä keskeseräiset!
 
 Asennusohjeet ovat CentOS 6.2 Linux jakelulle. Kattavat asennusohjeet löytyvät [CentOS](http://www.centos.org/docs/5/html/5.2/Installation_Guide/) sivuilta. Suosittelemme, että palvelimelle asennetaan ainoastaan käyttöjärjestelmän Minimal-paketti.
 
@@ -18,9 +18,21 @@ Asennetaan tarvittavat paketit
 Tämän jälkeen asennetaan LAMP platformi sekä muut tarvittavati/hyödylliset sovellukset palvelimellesi
 
 	yum install httpd mod_ssl php php-mysql php-gd php-pear php-mbstring php-xml php-soap \
-	mysql mysql-server mysqltuner perl ImageMagick barcode gnupg a2ps sendmail-cf \
-	denyhosts ntp cups git yum-plugin-fastestmirror pbzip2 ncftp system-config-printer \
+	mysql mysql-server mysqltuner perl ImageMagick barcode a2ps sendmail-cf \
+	denyhosts cups git pbzip2 ncftp system-config-printer \
 	xorg-x11-xauth php-ZendFramework-Pdf gnumeric ncftp mcrypt ghostscript
+
+Nämä paketit puuttuu vielä
+	No package mysqltuner available.
+	No package barcode available.
+	No package denyhosts available.
+	No package pbzip2 available.
+	No package ncftp available.
+	No package php-ZendFramework-Pdf available.
+	No package gnumeric available.
+	No package ncftp available.
+	No package mcrypt available.
+
 
 Jos käytössä on Windowsjako-tulostimia, niin tarvitsemme myös Samba paketit
 
