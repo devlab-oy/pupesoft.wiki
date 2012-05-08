@@ -1,6 +1,6 @@
 ## HUOM: Nämä ohjeet ovat vielä keskeneräiset!
 
-Asennusohjeet ovat CentOS 6.2 Linux jakelulle. Kattavat asennusohjeet löytyvät [CentOS](http://www.centos.org/docs/5/html/5.2/Installation_Guide/) sivuilta. Suosittelemme, että palvelimelle asennetaan ainoastaan käyttöjärjestelmän Minimal-paketti.
+Asennusohjeet ovat CentOS 6.2 Linux jakelulle. Kattavat asennusohjeet löytyvät [redhat](http://docs.redhat.com/docs/en-US/Red_Hat_Enterprise_Linux/6/html/Installation_Guide/ch-guimode-x86.html#id4594292) sivuilta. Suosittelemme, että palvelimelle asennetaan ainoastaan käyttöjärjestelmän Minimal-paketti.
 
 Kun installointi on valmis kirjaudutaan roottina sisään.
 
