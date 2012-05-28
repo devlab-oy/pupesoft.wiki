@@ -237,7 +237,7 @@ Hoidetaan tiedostojen oikeudet kuntoon:
 
 	chown -R root:apache /var/www/html/pupesoft
 	chmod -R 750 /var/www/html/pupesoft
-	chmod 770 /var/www/html/pupesoft/dataout /var/www/html/pupesoft/datain
+	chmod -R 770 /var/www/html/pupesoft/dataout /var/www/html/pupesoft/datain
 	chcon -R -t httpd_sys_content_t /var/www/html/pupesoft
 	chcon -R -t httpd_sys_script_rw_t /var/www/html/pupesoft/dataout /var/www/html/pupesoft/datain
 
