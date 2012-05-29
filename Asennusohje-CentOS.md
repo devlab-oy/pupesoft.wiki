@@ -6,8 +6,9 @@ Kun installointi on valmis kirjaudutaan roottina sisään.
 
 Asennetaan EPEL-yum-repo (Extra Packages for Enterprise Linux)
 
-	wget http://dl.fedoraproject.org/pub/epel/6/i386/epel-release-6-5.noarch.rpm
-	rpm -ivh epel-release-6-5.noarch.rpm
+	yum install wget
+	wget http://dl.fedoraproject.org/pub/epel/6/x86_64/epel-release-6-7.noarch.rpm
+	rpm -ivh epel-release-6-7.noarch.rpm
 
 Asennuksen jälkeen suosittelemme koko järjestelmän päivittämistä
 
