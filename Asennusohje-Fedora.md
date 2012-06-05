@@ -78,9 +78,6 @@ Parametrit kannattaa säätää oman tarpeen mukaan. Tässä yksi esimerkki:
 
 	[mysqld]
 	default-storage-engine       = myisam
-	archive                      = off
-	blackhole                    = off
-	federated                    = off
 	innodb                       = off
 	socket                       = /var/lib/mysql/mysql.sock
 	log-bin                      = /var/lib/mysql/mysql-bin
