@@ -245,6 +245,8 @@ Laitetaan Pupen ajastetut toiminnot päälle. Kopioidaan pupesoft.sh tiedosto cr
 	mkdir -p /backup/yhtio-backup
 	chmod -R 770 /backup
 	nano /etc/cron.daily/pupesoft.sh
+	chown root:root /etc/cron.daily/pupesoft.sh
+	chmod 770 /etc/cron.daily/pupesoft.sh
 
 Tarkista, että seuraavien muuttujien arvot ovat oikein:
 
