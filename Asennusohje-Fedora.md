@@ -1,18 +1,22 @@
 ## LAMP
 
-Asennusohjeet ovat Fedora Core 15 Linux jakelulle. Kattavat asennusohjeet löytyvät [Fedora Project](http://docs.fedoraproject.org) sivuilta. Suosittelemme, että palvelimelle asennetaan ainoastaan käyttöjärjestelmän Base -paketti.
+Asennusohjeet ovat Fedora Core 15 Linux jakelulle. Kattavat asennusohjeet löytyvät [Fedora Project](http://docs.fedoraproject.org) sivuilta. Suosittelemme, että palvelimelle asennetaan ainoastaan käyttöjärjestelmän Base -paketti. Kiintolevyt kannattaa järjestää yhdeksi suureksi partitioksi.
 
 Kun installointi on valmis kirjaudutaan roottina sisään.
 
-Ensimmäiseksi kannattaa varmistaa, että kaikki oleelliset linux-työkalut ovat mukana. 
+Varmistetaan, että root (/) -partitio on riittävän kokoinen.
+
+	df -h
+
+Varmistetaan, että kaikki oleelliset linux-työkalut ovat mukana. 
 
 	yum groupinstall base
 
-Asennuksen jälkeen suosittelemme koko järjestelmän päivittämistä
+Tämän jälkeen päivitetään järjestelmän kaikki paketit ajantasalle.
 
 	yum update
 
-Tämän jälkeen asennetaan LAMP platformi sekä muut tarvittavati/hyödylliset sovellukset palvelimellesi
+Tämän jälkeen asennetaan LAMP -platformi sekä muut tarvittavati/hyödylliset sovellukset palvelimelle
 
 	yum install httpd mod_ssl php php-mysql php-gd php-pear php-mbstring php-xml php-soap \
 	mysql mysql-server mysqltuner perl ImageMagick barcode gnupg a2ps sendmail-cf \
@@ -42,7 +46,7 @@ Seuraavaksi konfiguroidaan palomuuri.
 
 	system-config-firewall-tui
 	
-Huolehdi että Firewall on enabled. Tämän jälkeen valitse Customize. Seuraavat palvelut kannattaa jättää päälle:
+Huolehdi että Firewall on enabled. Tämän jälkeen valitse Customize. Seuraavat palvelut tulee jättää päälle:
 
 	SSH
 	Secure WWW (HTTPS)
@@ -69,6 +73,10 @@ Muutetaan hieman httpd.conf-tiedoston parametrejä Pupesoftin käyttöä varten:
 Etsitään sieltä segmentti `<Directory "/var/www/html">` ja sen alta rivi `AllowOverride None` ja muutetaan se muotoon:
 
 	AllowOverride Options
+
+Seuraavaksi etsitään segmentti `<Location /server-status>`, poistetaan se kommenteista ja lisätään `Allow from` kohtaan halutut palvelimet. Voidaan myös poistaa kommentti riviltä `ExtendedStatus On` jos halutaan tarkempi statusraportti.
+
+	Allow from 82.181.128.118
 
 MySQL kannattaa optimoida omaan käyttöön. Tähän voi käyttää esimerkiksi Fedoran mukana olevaa `mysqltuner` -ohjelmaa. Parametrit muutetaan my.cnf tiedostoon:
 
@@ -111,7 +119,6 @@ Parametrit kannattaa säätää oman tarpeen mukaan. Tässä yksi esimerkki:
 Järjestelmän root-käyttäjän viestit kannattaa ohjata omaan sähköpostiosoitteeseen. Ensimmäiselle riville kirjoitetaan sähköpostiosoite jonne viestit halutaan.
 
 	nano /root/.forward
-	restorecon -vr /root/.forward
 
 Denyhostsin varoitukset kannattanee disabloida, niitä voi tulla paljon. Editoidaan denyhosts.conf tiedostoa. Etsitään rivi: `ADMIN_EMAIL = root` ja lisätään rivin alkuun #-merkki.
 
@@ -128,7 +135,6 @@ Varmistetaan, että sama hostname on palvelimella asetettuna
 Lisätään apache käyttäjä luotetuksi lähettäjäksi, lisäämällä se trusted-users tiedostoon
 
 	nano /etc/mail/trusted-users
-	setsebool -P httpd_can_sendmail=1
 	
 Päivitetään sendmail.mc tiedostoon oikea smtp-palvelin
 
@@ -235,8 +241,6 @@ Hoidetaan tiedostojen oikeudet kuntoon:
 	chown -R root:apache /var/www/html/pupesoft
 	chmod -R 750 /var/www/html/pupesoft
 	chmod -R 770 /var/www/html/pupesoft/dataout /var/www/html/pupesoft/datain
-	chcon -R -t httpd_sys_content_t /var/www/html/pupesoft
-	chcon -R -t httpd_sys_script_rw_t /var/www/html/pupesoft/dataout /var/www/html/pupesoft/datain
 
 Laitetaan Pupen ajastetut toiminnot päälle. Kopioidaan pupesoft.sh tiedosto cron.daily-hakemistoon ja annetaan sille execute oikeudet.  Tehdään vielä backup dirikka. Sitten muokataan tiedostoa:
 
@@ -321,6 +325,7 @@ Lisätään Virtual hostit filen loppuun
 			Require valid-user
 			Order allow,deny
 			Allow from 10.0.0
+			Allow from 82.181.128.118
 			Satisfy any
 		</Directory>
 	</VirtualHost>
