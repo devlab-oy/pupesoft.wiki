@@ -198,6 +198,11 @@ Nyt olemme saaneet LAMP ympäristön onnistuneesti asennettua!
 
 ## Pupesoft
 
+Tehdään asennukselle oma käyttäjä (esim. devlab). Tehdään asennus kuitekin loppuun root-käyttäjällä.
+
+ 	useradd devlab
+ 	passwd devlab
+
 Haetaan uusin versio Pupesoftista. Komentoriviltä:
 
  	git clone git://github.com/devlab-oy/pupesoft.git /var/www/html/pupesoft/
@@ -238,19 +243,21 @@ Kopioi seuraava teksti salasanat.php tiedostoon ja anna muuttujille asennukseesi
 
 Hoidetaan tiedostojen oikeudet kuntoon:
 
-	chown -R root:apache /var/www/html/pupesoft
+	chown -R devlab:apache /var/www/html/pupesoft
 	chmod -R 750 /var/www/html/pupesoft
 	chmod -R 770 /var/www/html/pupesoft/dataout /var/www/html/pupesoft/datain
 
 Laitetaan Pupen ajastetut toiminnot päälle. Kopioidaan pupesoft.sh tiedosto cron.daily-hakemistoon ja annetaan sille execute oikeudet.  Tehdään vielä backup dirikka. Sitten muokataan tiedostoa:
 
 	cp /var/www/html/pupesoft/pupesoft.sh /etc/cron.daily
-	chmod +x /etc/cron.daily/pupesoft.sh
-	mkdir -p /backup/yhtio-backup
-	chmod -R 770 /backup
-	nano /etc/cron.daily/pupesoft.sh
 	chown root:root /etc/cron.daily/pupesoft.sh
 	chmod 770 /etc/cron.daily/pupesoft.sh
+
+	mkdir -p /home/devlab/backup/yhtio-backup
+        chown -R devlab:devlab /home/devlab
+	chmod -R 770 /home/devlab
+
+	nano /etc/cron.daily/pupesoft.sh
 
 Tarkista, että seuraavien muuttujien arvot ovat oikein:
 
@@ -259,7 +266,7 @@ Tarkista, että seuraavien muuttujien arvot ovat oikein:
 	YHTIO="demo"
 
 	# Pupesoft varmistuksen tiedot
-	BACKUPDIR="/backup/yhtio-backup"
+	BACKUPDIR="/home/devlab/backup/yhtio-backup"
 	BACKUPDB="pupesoft"
 	BACKUPUSER="pupe"
 	BACKUPPASS="pupe1"
