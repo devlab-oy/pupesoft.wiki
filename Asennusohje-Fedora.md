@@ -255,7 +255,7 @@ Laitetaan Pupen ajastetut toiminnot päälle. Kopioidaan pupesoft.sh tiedosto cr
 
 	mkdir -p /home/devlab/backup/yhtio-backup
 	chown -R devlab:devlab /home/devlab
-	chmod -R 770 /home/devlab
+	chmod -R 770 /home/devlab/*
 
 	nano /etc/cron.daily/pupesoft.sh
 
