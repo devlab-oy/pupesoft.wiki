@@ -27,6 +27,10 @@ Tämän jälkeen asennetaan LAMP platformi sekä muut tarvittavati/hyödylliset 
 	denyhosts cups git pbzip2 ncftp system-config-printer \
 	xorg-x11-xauth php-ZendFramework-Pdf ncftp mcrypt ghostscript
 
+Laitetaan oikea Timezone koneelle
+
+	cp /usr/share/zoneinfo/Europe/Helsinki /etc/localtime
+
 Nämä paketit puuttuu vielä
 
 	No package gnumeric available.
