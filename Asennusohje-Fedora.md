@@ -173,7 +173,7 @@ Kirjastot asennetaan pear ohjelman avulla:
 	pear install pearplex/PHPExcel
 
 	pear config-set preferred_state beta
-	pear install OLE
+	pear install OLE-1.0.0RC1
 	pear install Spreadsheet_Excel_Writer
 	pear config-set preferred_state stable	
 
