@@ -1,6 +1,6 @@
 ## HUOM: Nämä ohjeet ovat vielä keskeneräiset!
 
-Asennusohjeet ovat CentOS 6.2 Linux jakelulle. Kattavat asennusohjeet löytyvät [redhat](http://docs.redhat.com/docs/en-US/Red_Hat_Enterprise_Linux/6/html/Installation_Guide/ch-guimode-x86.html#id4594292) sivuilta. Suosittelemme, että asennus tehdään käyttäen  64-bittistä netinstall asennusmediaa.
+Asennusohjeet ovat CentOS 6.2 / 6.3 Linux jakelulle. Kattavat asennusohjeet löytyvät [redhat](http://docs.redhat.com/docs/en-US/Red_Hat_Enterprise_Linux/6/html/Installation_Guide/ch-guimode-x86.html#id4594292) sivuilta. Suosittelemme, että asennus tehdään käyttäen  64-bittistä netinstall asennusmediaa.
 
 Kun installointi on valmis kirjaudutaan roottina sisään.
 
