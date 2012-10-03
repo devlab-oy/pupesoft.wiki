@@ -31,9 +31,6 @@ Laitetaan oikea Timezone koneelle
 
 	cp /usr/share/zoneinfo/Europe/Helsinki /etc/localtime
 
-Nämä paketit puuttuu vielä
-
-	No package gnumeric available.
 
 Jos käytössä on Windowsjako-tulostimia, niin tarvitsemme myös Samba paketit
 
