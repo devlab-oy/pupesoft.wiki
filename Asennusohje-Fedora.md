@@ -209,7 +209,7 @@ Haetaan uusin versio Pupesoftista. Komentoriviltä:
 
 Haetaan referenssitietokanta sekä alkudata:
 
-	wget -q http://www.devlab.fi/softa/referenssitietokantakuvaus.sql http://www.devlab.fi/softa/referenssidata.sql
+	wget -q http://api.devlab.fi/referenssitietokantakuvaus.sql http://api.devlab.fi/referenssidata.sql
 
 Alkudata luo sinulle demo-yrityksen. Mikäli haluat muuttaa yrityksen tunnusta alkudatasta onnistuu se helposti sed-komennolla komentoriviltä:
 
