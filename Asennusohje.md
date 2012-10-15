@@ -201,6 +201,7 @@ Anacron poistetaan käytöstä siten, että /etc/anacrontab tiedostosta poisteta
 	nano /etc/anacrontab
 	echo -n > /etc/cron.hourly/0anacron 
 	echo -n > /etc/cron.d/0hourly
+	echo -n > /etc/cron.d/anacron
 
 Nyt olemme saaneet LAMP ympäristön onnistuneesti asennettua!
 
