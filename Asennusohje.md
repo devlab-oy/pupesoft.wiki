@@ -199,7 +199,8 @@ Kirjoita seuraavat rivit crontab-tiedoston loppuun:
 Anacron poistetaan käytöstä siten, että /etc/anacrontab tiedostosta poistetaan kaikki jobit ja poistetaan anacronin käyttämät tiedostot:
 
 	nano /etc/anacrontab
-	rm -f /etc/cron.hourly/0anacron /etc/cron.d/0hourly
+	ecno -n > /etc/cron.hourly/0anacron 
+	ecno -n > /etc/cron.d/0hourly
 
 Nyt olemme saaneet LAMP ympäristön onnistuneesti asennettua!
 
