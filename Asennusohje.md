@@ -367,6 +367,8 @@ Käynnitestetään apache uudestaan
 Tehdään aluksi verkkolaskujen käsittelyn tarvitsemat hakemistot
 
     mkdir -p /home/verkkolaskut/ok /home/verkkolaskut/orig /home/verkkolaskut/error /home/verkkolaskut/reject
+    chown -R root:apache /home/verkkolaskut
+    chmod -R 770 /home/verkkolaskut
 
 Lisätään salasanat.php tiedostoon seuraavat rivit
 
