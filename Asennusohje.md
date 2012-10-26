@@ -362,6 +362,27 @@ Käynnitestetään apache uudestaan
 	
 	service httpd restart
 
+## APIX -verkkolaskutuksen asennus
+
+Tehdään aluksi verkkolaskujen käsittelyn tarvitsemat hakemistot
+
+    mkdir -p /home/verkkolaskut/ok /home/verkkolaskut/orig /home/verkkolaskut/error /home/verkkolaskut/reject
+
+Lisätään salasanat.php tiedostoon seuraavat rivit
+
+    $verkkolaskut_in = "/home/verkkolaskut/";
+    $verkkolaskut_ok = "/home/verkkolaskut/ok/";
+    $verkkolaskut_orig = "/home/verkkolaskut/orig/";
+    $verkkolaskut_error = "/home/verkkolaskut/error/";
+    $verkkolaskut_reject = "/home/verkkolaskut/reject/";
+
+Tehdään uusi tiedosto /etc/cron.hourly/apix.sh
+
+    #!/bin/bash
+    cd /var/www/html/pupesoft/
+    php /var/www/html/pupesoft/apix-api.php
+    php /var/www/html/pupesoft/verkkolasku-in.php
+
 ## MySQL Replikoinnin Asennus
 
 Aluksi asenna Slave-koneeseen sama MySQL versio kuin Master-koneessa.
