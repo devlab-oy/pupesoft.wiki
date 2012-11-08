@@ -131,6 +131,10 @@ Denyhostsin varoitukset kannattanee disabloida, niitä voi tulla paljon. Editoid
 
 	nano /etc/denyhosts.conf
 
+Jos halutaan whitelistata jotain palvelimia Denyhosts ohjelmalta, voidaan antaa komento.
+
+	echo "82.118.128.118" >> /var/lib/denyhosts/allowed-hosts
+
 Konfiguroidaan palvelin sähköpostien lähetystä varten. Lisätään aluksi palvelimen hostname hosts-tiedoston alkuun, ensimmäiselle riville 127.0.0.1 -osoitteen jälkeen.
 
 	nano /etc/hosts
