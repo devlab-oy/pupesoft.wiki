@@ -389,6 +389,11 @@ Tehdään uusi tiedosto /etc/cron.hourly/apix.sh
     php /var/www/html/pupesoft/apix-api.php
     php /var/www/html/pupesoft/verkkolasku-in.php
 
+Cronjobin oikeudet kuntoon
+
+    chown root: /etc/cron.hourly/apix.sh
+    chmod 700 /etc/cron.hourly/apix.sh
+
 ## MySQL Replikoinnin Asennus
 
 Aluksi asenna Slave-koneeseen sama MySQL versio kuin Master-koneessa.
