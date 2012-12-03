@@ -382,7 +382,7 @@ Lisätään salasanat.php tiedostoon seuraavat rivit
     $verkkolaskut_error = "/home/verkkolaskut/error/";
     $verkkolaskut_reject = "/home/verkkolaskut/reject/";
 
-Tehdään uusi tiedosto /etc/cron.hourly/apix.sh
+Tehdään uusi tiedosto /etc/cron.hourly/apix.sh jonne lisätään seuraavat rivit
 
     #!/bin/bash
     cd /var/www/html/pupesoft/
