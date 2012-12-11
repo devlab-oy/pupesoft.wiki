@@ -16,7 +16,7 @@ Asennetaan tarvittavat paketit
 
 	yum install nano ntp ntpdate ntsysv openssh-clients prelink rdate rsync \
 	system-config-firewall-tui system-config-network-tui tmpwatch traceroute \ 
-	unzip wget yum-plugin-security yum-utils zip sendmail
+	unzip wget yum-plugin-security yum-utils zip sendmail crontabs
 
 Tämän jälkeen asennetaan LAMP platformi sekä muut tarvittavati/hyödylliset sovellukset palvelimellesi
 
