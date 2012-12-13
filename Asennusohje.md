@@ -318,6 +318,21 @@ Muokataan seuraavat rivit
 	SSLCertificateKeyFile /etc/godaddy/devlab.fi.key
 	SSLCACertificateFile  /etc/godaddy/gd_bundle.crt
 
+Kommentoidaan seuraavat rivit jos ne löytyy
+
+    SSLProtocol
+    SSLCipherSuite
+    SSLHonorCipherOrder
+    SSLInsecureRenegotiation
+
+Lisätään tiedoston loppuun, `</VirtualHost>` rivin jälkeen, seuraavat rivit
+
+    SSLProtocol -ALL +SSLv3 +TLSv1
+    SSLCipherSuite ALL:!ADH:!NULL:!EXP:!SSLv2:!LOW:!MEDIUM:RC4+RSA:+HIGH
+    SSLHonorCipherOrder On
+    SSLInsecureRenegotiation off
+    #SSLCompression off # Tämän pitää enabloida kun on Apache 2.2.24 tai uudempi
+
 Editoidaan httpd.conf
 
 	nano /etc/httpd/conf/httpd.conf
