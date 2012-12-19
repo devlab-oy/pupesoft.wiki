@@ -97,7 +97,7 @@ Parametrit kannattaa säätää oman tarpeen mukaan. Tässä yksi esimerkki:
 	socket                       = /var/lib/mysql/mysql.sock
 	log-bin                      = /var/lib/mysql/mysql-bin
 	datadir                      = /var/lib/mysql
-	expire_logs_days             = 1
+	expire_logs_days             = 7
 	server-id                    = 1
 	max_connections              = 30
 	wait_timeout                 = 600
