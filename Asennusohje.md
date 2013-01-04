@@ -122,6 +122,7 @@ Parametrit kannattaa säätää oman tarpeen mukaan. Tässä yksi esimerkki:
 	slow_query_log_file          = /var/lib/mysql/mysqld-slow.log
 	long_query_time              = 2
 	query_cache_wlock_invalidate = TRUE
+	default_week_format    	     = 3
 
 Järjestelmän root-käyttäjän viestit kannattaa ohjata omaan sähköpostiosoitteeseen. Ensimmäiselle riville kirjoitetaan sähköpostiosoite jonne viestit halutaan.
 
