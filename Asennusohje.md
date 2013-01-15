@@ -488,8 +488,12 @@ Luodaan tarvittavat käyttöoikeudet, jotta Pupesta voi tehdä selectejä slave-
 
 **HUOM! GNUPG-ohjelmisto tarvitaan vain, jos aiot käyttää tullin sähköistä ASCII-instrastat palvelua.**
 
-Aluksi hommataan vastaanottajan public-key. Tässä tapauksessa ascii muotoinen tekstitiedosto testkey.ascii. Se importataan keyringiin kirjoittamalla roottina:
+Aluksi hommataan vastaanottajan public-key. Tässä tapauksessa ascii muotoinen tekstitiedosto testkey.ascii ja key.ascii.
 
+	wget http://api.devlab.fi/testkey.ascii
+	wget http://api.devlab.fi/key.ascii
+
+Importataan avain keyringiin kirjoittamalla roottina:
 	gpg --import testkey.ascii
 
 Tämän komennon palautuksesta pitää ottaa talteen public keyn nimi "-merkkien välistä. Sen avulla enkoodataan viestit. Sitten pitää alkaa luottamaan tähän avaimeen, että joka kerta ei varoitella asiasta. Roottina kirjoitetaan:
