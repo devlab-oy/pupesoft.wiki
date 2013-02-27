@@ -436,6 +436,7 @@ Lisää Slave-koneen /etc/my.cnf tiedostoon seuraavat rivit [mysqld] -osion alle
 	log-bin
 	server-id = 2
 	replicate-do-db=pupesoft
+        replicate-wild-ignore-table=pupesoft.temporary_%
 
 Starttaa Master-koneen MySQL ja anna käyttöoikeudet Slave-koneelle. Korvaa käyttäjä, salasana ja hostname sopivilla arvoilla.
 
