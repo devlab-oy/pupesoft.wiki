@@ -382,7 +382,7 @@ Käynnitestetään apache uudestaan
 	
 	service httpd restart
 
-## [APIX -verkkolaskutuksen asennus](#apix-verkkolaskutuksen-asennus)
+## [APIX -verkkolaskujen vastaanoton asennus](#apix-vastaanotto)
 
 Tehdään aluksi verkkolaskujen käsittelyn tarvitsemat hakemistot
 
