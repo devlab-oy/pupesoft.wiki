@@ -8,27 +8,21 @@ Asennetaan EPEL-yum-repo (Extra Packages for Enterprise Linux)
     wget http://dl.fedoraproject.org/pub/epel/6/x86_64/epel-release-6-8.noarch.rpm
     rpm -ivh epel-release-6-8.noarch.rpm
 
-Asennuksen jälkeen suosittelemme koko järjestelmän päivittämistä
+Asennuksen jälkeen päivitetään koko järjestelmän
 
     yum update
 
 Asennetaan tarvittavat paketit
 
-    yum install nano ntp ntpdate ntsysv openssh-clients prelink rdate rsync \
-    system-config-firewall-tui system-config-network-tui tmpwatch traceroute \
-    unzip wget yum-plugin-security yum-utils zip sendmail crontabs
-
-Tämän jälkeen asennetaan LAMP platformi sekä muut tarvittavati/hyödylliset sovellukset palvelimellesi
-
-    yum install httpd mod_ssl php php-mysql php-gd php-pear php-mbstring php-xml php-soap \
-    mysql mysql-server mysqltuner perl ImageMagick barcode a2ps sendmail-cf \
-    denyhosts cups git pbzip2 ncftp system-config-printer \
-    xorg-x11-xauth php-ZendFramework-Pdf ncftp mcrypt ghostscript s3cmd
+    yum install nano ntp ntpdate ntsysv openssh-clients prelink rdate rsync system-config-firewall-tui \
+    system-config-network-tui tmpwatch traceroute unzip wget yum-plugin-security yum-utils zip sendmail \
+    crontabs httpd mod_ssl php php-mysql php-gd php-pear php-mbstring php-xml php-soap mysql \
+    mysql-server mysqltuner perl ImageMagick barcode a2ps sendmail-cf denyhosts cups git pbzip2 ncftp \
+    system-config-printer xorg-x11-xauth php-ZendFramework-Pdf ncftp mcrypt ghostscript s3cmd
 
 Laitetaan oikea Timezone koneelle
 
     cp /usr/share/zoneinfo/Europe/Helsinki /etc/localtime
-
 
 Jos käytössä on Windowsjako-tulostimia, niin tarvitsemme myös Samba paketit
 
