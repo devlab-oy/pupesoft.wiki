@@ -23,7 +23,7 @@ Tämän jälkeen asennetaan LAMP platformi sekä muut tarvittavati/hyödylliset 
     yum install httpd mod_ssl php php-mysql php-gd php-pear php-mbstring php-xml php-soap \
     mysql mysql-server mysqltuner perl ImageMagick barcode a2ps sendmail-cf \
     denyhosts cups git pbzip2 ncftp system-config-printer \
-    xorg-x11-xauth php-ZendFramework-Pdf ncftp mcrypt ghostscript
+    xorg-x11-xauth php-ZendFramework-Pdf ncftp mcrypt ghostscript s3cmd
 
 Laitetaan oikea Timezone koneelle
 
