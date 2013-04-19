@@ -128,7 +128,7 @@ Denyhostsin varoitukset kannattanee disabloida, niitä voi tulla paljon. Editoid
 
 Jos halutaan whitelistata jotain palvelimia Denyhosts ohjelmalta, voidaan antaa komento.
 
-    echo "82.118.128.118" >> /var/lib/denyhosts/allowed-hosts
+    echo "82.181.128.118" >> /var/lib/denyhosts/allowed-hosts
     service denyhosts restart
 
 Konfiguroidaan palvelin sähköpostien lähetystä varten. Lisätään aluksi palvelimen hostname hosts-tiedoston alkuun, ensimmäiselle riville 127.0.0.1 -osoitteen jälkeen.
