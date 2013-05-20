@@ -117,6 +117,7 @@ Parametrit kannattaa säätää oman tarpeen mukaan. Tässä yksi esimerkki:
     long_query_time              = 2
     query_cache_wlock_invalidate = TRUE
     default_week_format          = 3
+    binlog-ignore-db             = pupesoft_temporary
 
 Järjestelmän root-käyttäjän viestit kannattaa ohjata omaan sähköpostiosoitteeseen. Ensimmäiselle riville kirjoitetaan sähköpostiosoite jonne viestit halutaan.
 
@@ -248,6 +249,13 @@ Kopioi seuraava teksti salasanat.php tiedostoon ja anna muuttujille asennukseesi
     if (isset($_SERVER['SERVER_PORT']) and $_SERVER['SERVER_PORT'] == '443') {
       $palvelin = 'https://www.palvelin.com/pupesoft/';
     }
+
+Mikäli haluat, että Pupen temporary tablet luodaan omaan tietokantaan, niin määrittele myös nämä salasanat.php:seen:
+
+    $tempdbhost     = 'mysqltemppalvelin';
+    $tempdbuser     = 'mysqltempkayttaja';
+    $tempdbpass     = 'mysqltempsalasana';
+    $tempdbkanta    = "pupesoft_temporary";
 
 Hoidetaan tiedostojen oikeudet kuntoon:
 
