@@ -250,7 +250,7 @@ Kopioi seuraava teksti salasanat.php tiedostoon ja anna muuttujille asennukseesi
       $palvelin = 'https://www.palvelin.com/pupesoft/';
     }
 
-Mikäli haluat, että Pupen temporary tablet luodaan omaan tietokantaan, niin määrittele myös nämä salasanat.php:seen:
+Mikäli haluat, että Pupen temporary tablet luodaan omaan tietokantaan, niin määrittele myös nämä salasanat.php:seen: (Huomioi, että binlog-ignore-db parametriin ja $tempdbkanta kohtaan määritellään sama arvo)
 
     $tempdbhost     = 'mysqltemppalvelin';
     $tempdbuser     = 'mysqltempkayttaja';
