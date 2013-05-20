@@ -255,7 +255,7 @@ Mikäli haluat, että Pupen temporary tablet luodaan omaan tietokantaan, niin m�
     $tempdbhost     = 'mysqltemppalvelin';
     $tempdbuser     = 'mysqltempkayttaja';
     $tempdbpass     = 'mysqltempsalasana';
-    $tempdbkanta    = "pupesoft_temporary";
+    $tempdbkanta    = 'pupesoft_temporary';
 
 Hoidetaan tiedostojen oikeudet kuntoon:
 
