@@ -1,4 +1,4 @@
-Asennusohjeet ovat CentOS 6.3 Linux jakelulle. Kattavat asennusohjeet löytyvät [redhat](http://docs.redhat.com/docs/en-US/Red_Hat_Enterprise_Linux/6/html/Installation_Guide/ch-guimode-x86.html#id4594292) sivuilta. Suosittelemme, että asennus tehdään käyttäen    64-bittistä netinstall asennusmediaa ja minimiasennusta.
+Asennusohjeet ovat CentOS 6.3 Linux jakelulle. Kattavat asennusohjeet löytyvät [redhat](http://docs.redhat.com/docs/en-US/Red_Hat_Enterprise_Linux/6/html/Installation_Guide/ch-guimode-x86.html#id4594292) sivuilta. Suosittelemme, että asennus tehdään käyttäen 64-bittistä netinstall asennusmediaa ja minimiasennusta. **HUOM** Varmista, että home -partitiolla on tarpeeksi tilaa backupeille.
 
 Kun installointi on valmis kirjaudutaan roottina sisään.
 
@@ -55,13 +55,27 @@ Huolehdi että Firewall on enabled. Tämän jälkeen valitse Customize. Seuraava
 
 Tämän jälkeen paina Forward ja Close. Hyväksy ja tallenna muutokset.
 
-Parannetaan SSH:n turvallisuutta editoimalla tiedostoa sshd_config
+Parannetaan koneen turvallisuutta, tehdään sshers ja sudoers groupit
+
+    groupadd sshers
+    groupadd sudoers
+
+Editoidaan tiedostoa sshd_config
 
     nano /etc/ssh/sshd_config
 
-Sallitaan kirjautuminen vain valikoiduille käyttäjille (esim. joni, juppe ja sami). Kirjoita viimeiselle tyhjälle riville:
+Sallitaan kirjautuminen vain valikoiduille käyttäjille (group sshers). Kirjoita viimeiselle tyhjälle riville:
 
-    AllowUsers joni juppe sami
+    AllowGroups sshers
+
+Editoidaan tiedostoa sudoers
+
+    nano /etc/sudoers
+
+Sallitaan sudo vain valikoiduille käyttäjille (group sudoers). Kirjoita viimeiselle tyhjälle riville:
+
+    # Allow members of group sudoers to execute any command
+    %sudoers ALL=(ALL) ALL
 
 Poistetaan selinux käytöstä, varmistetaan että SELINUX rivillä lukee `SELINUX=disabled`
 
@@ -207,10 +221,11 @@ Nyt olemme saaneet LAMP ympäristön onnistuneesti asennettua!
 
 ## [Pupesoft](#pupesoft)
 
-Tehdään asennukselle oma käyttäjä (esim. devlab). Tehdään asennus kuitekin loppuun root-käyttäjällä.
+Tehdään asennukselle oma käyttäjä devlab ja lisätään se sshers ja sudoers grouppeihin. Tehdään asennus kuitekin loppuun root-käyttäjällä.
 
     useradd devlab
     passwd devlab
+    usermod -a -G sshers,sudoers devlab
 
 Haetaan uusin versio Pupesoftista. Komentoriviltä:
 
