@@ -103,7 +103,7 @@ MySQL kannattaa optimoida omaan käyttöön. Tähän voi käyttää esimerkiksi 
 
     nano /etc/my.cnf
 
-Parametrit kannattaa säätää oman tarpeen mukaan. Tässä yksi esimerkki:
+Parametrit kannattaa säätää oman tarpeen mukaan. Tässä yksi esimerkki, joka käyttää maksimissaan ~2GB muistia:
 
     [mysqld]
     default-storage-engine       = myisam
