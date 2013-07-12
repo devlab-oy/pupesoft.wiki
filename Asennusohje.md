@@ -361,6 +361,10 @@ Lisätään tiedoston loppuun, `</VirtualHost>` rivin jälkeen, seuraavat rivit
     SSLInsecureRenegotiation off
     # SSLCompression off    # Tämä tulee uncommentoida jos käytössä on Apache 2.2.24 tai uudempi
 
+Varmista vielä, että kaikki näyttää hyvältä
+
+    egrep "SSLCertificateFile|SSLCertificateKeyFile|SSLCACertificateFile|SSLProtocol|SSLCipherSuite|SSLHonorCipherOrder|SSLInsecureRenegotiation" /etc/httpd/conf.d/ssl.conf
+
 Editoidaan httpd.conf
 
     nano /etc/httpd/conf/httpd.conf
