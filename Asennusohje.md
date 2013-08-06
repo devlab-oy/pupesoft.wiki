@@ -254,7 +254,7 @@ Lopuksi luodaan ohjelman vaatima salasanatiedosto:
 
     nano /var/www/html/pupesoft/inc/salasanat.php
 
-Kopioi seuraava teksti salasanat.php tiedostoon ja anna muuttujille asennukseesi sopivat arvot. (Huomaa, että palvelinpolussa pitää olla viimeinen kauttaviiva, jotta homma toimii!)
+Kopioi seuraava teksti salasanat.php tiedostoon ja anna muuttujille asennukseesi sopivat arvot.
 
     <?php
 
