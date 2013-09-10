@@ -193,12 +193,13 @@ Kirjaudutaan MySQL:lään sisään, annetaan seuraavat komennot:
 
 Asennetaan Excel-kirjasto. Pupesoft käyttää Excel-tiedostojen luontiin ja lukemiseen [PHPExcel](http://www.phpexcel.net/) kirjastoa.
 
+    git clone https://github.com/PHPOffice/PHPExcel.git /usr/share/php/PHPExcel
+    cd /usr/share/php/PHPExcel
+    git checkout tags/1.7.9
+
 (Vanhat [Spreadsheet\_Excel\_Writer](http://pear.php.net/package/Spreadsheet_Excel_Writer)- ja [OLE](http://pear.php.net/package/OLE)-kirjastot ovat myös toistaiseksi käytössä.)
 
 Kirjastot asennetaan pear ohjelman avulla:
-
-    pear channel-discover pear.pearplex.net
-    pear install pearplex/PHPExcel
 
     pear config-set preferred_state beta
     pear install OLE-1.0.0RC1
@@ -235,7 +236,7 @@ Tehdään asennukselle oma käyttäjä devlab ja lisätään se sshers ja sudoer
 
 Haetaan uusin versio Pupesoftista. Komentoriviltä:
 
-    git clone git://github.com/devlab-oy/pupesoft.git /var/www/html/pupesoft/
+    git clone https://github.com/devlab-oy/pupesoft.git /var/www/html/pupesoft/
 
 Haetaan referenssitietokanta sekä alkudata:
 
