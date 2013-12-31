@@ -318,7 +318,7 @@ Tiedoston loppuun lisätään rivit:
       ErrorLog     /var/log/httpd/pupesoft_error_log
     </VirtualHost>
 
-Käynnistä kone uudestaa, jotta varmistetaan, että kaikki palvelut menevät automaattisesti päälle.
+Käynnistä kone uudestaan, jotta varmistetaan, että kaikki palvelut menevät bootissa päälle.
 
     reboot
 
