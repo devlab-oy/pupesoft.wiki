@@ -305,11 +305,11 @@ Tarkista, että seuraavien muuttujien arvot ovat oikein:
     BACKUPPASS="pupe1"
     BACKUPSAVEDAYS="30"
 
-Lisätään Pupesoft hakemisto Apachen httpd.conf -tiedostoon:
+Lisätään Pupesoft hakemisto Apachenlle:
 
-    nano /etc/httpd/conf/httpd.conf
+    nano /etc/httpd/conf.d/pupesoft.conf
 
-Tiedoston loppuun lisätään rivit:
+Laitetaan tiedostoon rivit:
 
     <VirtualHost *:80>
       ServerName   palvelin.devlab.fi
@@ -345,19 +345,11 @@ Tehdään sertifikaattitiedostoille hakemisto ja laitetaan sen oikeudet
     chown root: /etc/godaddy/*
     chmod 600 /etc/godaddy/*
 
-Editoidaan ssl.conf
+Editoidaan Pupesoft Apache configuraatiota
 
-    nano /etc/httpd/conf.d/ssl.conf
+    nano /etc/httpd/conf.d/pupesoft.conf
 
-Kommentoi rivit, joilta löytyy sanat
-
-    SSLProtocol
-    SSLCipherSuite
-    SSLCertificateFile
-    SSLCertificateKeyFile
-    SSLCACertificateFile
-
-Lisätään nämä rivit tiedoston loppuun, `</VirtualHost>` rivin jälkeen
+Lisätään nämä rivit tiedoston loppuun
 
     SSLCertificateFile     /etc/godaddy/devlab.fi.crt
     SSLCertificateKeyFile  /etc/godaddy/devlab.fi.key
@@ -369,16 +361,6 @@ Lisätään nämä rivit tiedoston loppuun, `</VirtualHost>` rivin jälkeen
     SSLInsecureRenegotiation off
 
     # SSLCompression off    # Tämä tulee uncommentoida jos käytössä on Apache 2.2.24 tai uudempi
-
-Varmista vielä, että kaikki näyttää hyvältä
-
-    egrep "SSLCertificateFile|SSLCertificateKeyFile|SSLCACertificateFile|SSLProtocol|SSLCipherSuite|SSLHonorCipherOrder|SSLInsecureRenegotiation" /etc/httpd/conf.d/ssl.conf
-
-Editoidaan httpd.conf
-
-    nano /etc/httpd/conf/httpd.conf
-
-Lisätään Virtual host filen loppuun
 
     <VirtualHost 10.0.0.1:443>
         SSLEngine on
