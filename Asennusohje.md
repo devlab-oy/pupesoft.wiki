@@ -1,4 +1,4 @@
-Asennusohjeet ovat CentOS 6.4 Linux jakelulle. Kattavat asennusohjeet löytyvät [Red Hat:in sivuilta](https://access.redhat.com/site/documentation/en-US/Red_Hat_Enterprise_Linux/6/html/Installation_Guide/index.html). Suosittelemme, että asennus tehdään käyttäen 64-bittistä netinstall [asennusmediaa](http://www.nic.funet.fi/pub/Linux/INSTALL/Centos/6.4/isos/x86_64/) ja minimiasennusta.
+Asennusohjeet ovat CentOS 6.5 Linux jakelulle. Kattavat asennusohjeet löytyvät [Red Hat:in sivuilta](https://access.redhat.com/site/documentation/en-US/Red_Hat_Enterprise_Linux/6/html/Installation_Guide/index.html). Suosittelemme, että asennus tehdään käyttäen 64-bittistä netinstall [asennusmediaa](http://www.nic.funet.fi/pub/Linux/INSTALL/Centos/6.5/isos/x86_64/) ja minimiasennusta.
 
 ---
 
@@ -13,6 +13,7 @@ Asennetaan EPEL-yum-repo (Extra Packages for Enterprise Linux)
     yum install wget
     wget http://dl.fedoraproject.org/pub/epel/6/x86_64/epel-release-6-8.noarch.rpm
     rpm -ivh epel-release-6-8.noarch.rpm
+    rm -f epel-release-6-8.noarch.rpm
 
 Asennuksen jälkeen päivitetään koko järjestelmä
 
@@ -22,7 +23,7 @@ Asennetaan tarvittavat paketit
 
     yum install nano ntp ntpdate ntsysv openssh-clients prelink rdate rsync system-config-firewall-tui \
     system-config-network-tui tmpwatch traceroute unzip wget yum-plugin-security yum-utils zip sendmail \
-    crontabs httpd mod_ssl php php-mysql php-gd php-pear php-mbstring php-xml php-soap mysql \
+    crontabs httpd mod_ssl php php-mysql php-gd php-pear php-mbstring php-xml php-soap mysql man \
     mysql-server mysqltuner perl ImageMagick barcode a2ps sendmail-cf denyhosts cups git pbzip2 ncftp \
     system-config-printer xorg-x11-xauth php-ZendFramework-Pdf ncftp mcrypt ghostscript s3cmd
 
@@ -41,13 +42,13 @@ Jos käytössä on Pupesoftin laajennettu logostiikkaprosessi, niin tarvitsemme 
     pecl install stats
     Lisätään rivi "extension=stats.so" php.ini tiedostoon
 
-Palvelut tulee laittaa käynnistymään automaattisesi koneen bootin yhteydessä. Niitä voi käydä ruksailemassa `ntsysv` -ohjelmalla. Fedora oletukset tulee jättää päälle, lisäksi pitää varmistaa, että seuraavat palvelut on päällä:
+Tarvittavat palvelut tulee laittaa käynnistymään automaattisesi koneen bootin yhteydessä:
 
-    cups
-    denyhosts
-    httpd
-    mysqld
-    sshd
+    chkconfig cups on
+    chkconfig denyhosts on
+    chkconfig httpd on
+    chkconfig mysqld on
+    chkconfig sshd on
 
 Seuraavaksi konfiguroidaan palomuuri.
 
@@ -86,18 +87,6 @@ Sallitaan sudo vain valikoiduille käyttäjille (group sudoers). Kirjoita viimei
 Poistetaan selinux käytöstä, varmistetaan että SELINUX rivillä lukee `SELINUX=disabled`
 
     nano /etc/sysconfig/selinux
-
-Muutetaan hieman httpd.conf-tiedoston parametrejä Pupesoftin käyttöä varten:
-
-    nano /etc/httpd/conf/httpd.conf
-
-Etsitään sieltä segmentti `<Directory "/var/www/html">` ja sen alta rivi `AllowOverride None` ja muutetaan se muotoon:
-
-    AllowOverride Options
-
-Seuraavaksi etsitään segmentti `<Location /server-status>`, poistetaan se kommenteista ja lisätään `Allow from` kohtaan halutut palvelimet. Voidaan myös poistaa kommentti riviltä `ExtendedStatus On` jos halutaan tarkempi statusraportti.
-
-    Allow from 82.181.128.118
 
 MySQL kannattaa optimoida omaan käyttöön. Tähän voi käyttää esimerkiksi Fedoran mukana olevaa `mysqltuner` -ohjelmaa. Parametrit muutetaan my.cnf tiedostoon:
 
@@ -196,6 +185,7 @@ Asennetaan Excel-kirjasto. Pupesoft käyttää Excel-tiedostojen luontiin ja luk
     git clone https://github.com/PHPOffice/PHPExcel.git /usr/share/php/PHPExcel
     cd /usr/share/php/PHPExcel
     git checkout tags/1.7.9
+    cd
 
 (Vanhat [Spreadsheet\_Excel\_Writer](http://pear.php.net/package/Spreadsheet_Excel_Writer)- ja [OLE](http://pear.php.net/package/OLE)-kirjastot ovat myös toistaiseksi käytössä.)
 
@@ -236,11 +226,11 @@ Tehdään asennukselle oma käyttäjä devlab ja lisätään se sshers ja sudoer
 
 Haetaan uusin versio Pupesoftista. Komentoriviltä:
 
-    git clone https://github.com/devlab-oy/pupesoft.git /var/www/html/pupesoft/
+    git clone https://github.com/devlab-oy/pupesoft.git /home/devlab/pupesoft/
 
 Haetaan referenssitietokanta sekä alkudata:
 
-    wget -q http://api.devlab.fi/referenssitietokantakuvaus.sql http://api.devlab.fi/referenssidata.sql
+    curl -O http://api.devlab.fi/referenssitietokantakuvaus.sql -O http://api.devlab.fi/referenssidata.sql
 
 Alkudata luo sinulle demo-yrityksen. Mikäli haluat muuttaa yrityksen tunnusta alkudatasta onnistuu se helposti sed-komennolla komentoriviltä:
 
@@ -253,7 +243,7 @@ Luetaan tietokannan kuvaus sekä alkudata sisään tietokantaan:
 
 Lopuksi luodaan ohjelman vaatima salasanatiedosto:
 
-    nano /var/www/html/pupesoft/inc/salasanat.php
+    nano /home/devlab/pupesoft/inc/salasanat.php
 
 Kopioi seuraava teksti salasanat.php tiedostoon ja anna muuttujille asennukseesi sopivat arvot.
 
@@ -281,13 +271,14 @@ Mikäli haluat, että Pupen temporary tablet luodaan omaan tietokantaan, niin m�
 
 Hoidetaan tiedostojen oikeudet kuntoon:
 
-    chown -R devlab:apache /var/www/html/pupesoft
-    chmod -R 750 /var/www/html/pupesoft
-    chmod -R 770 /var/www/html/pupesoft/dataout /var/www/html/pupesoft/datain
+    chown -R devlab:apache /home/devlab/pupesoft
+    chmod 701 /home/devlab
+    chmod -R 750 /home/devlab/pupesoft
+    chmod -R 770 /home/devlab/pupesoft/dataout /home/devlab/pupesoft/datain
 
 Laitetaan Pupen ajastetut toiminnot päälle. Kopioidaan pupesoft.sh tiedosto cron.daily-hakemistoon ja annetaan sille execute oikeudet. Tehdään backup ja verkkolasku dirikka. Sitten muokataan tiedostoa:
 
-    cp /var/www/html/pupesoft/pupesoft.sh /etc/cron.daily
+    cp /home/devlab/pupesoft/pupesoft.sh /etc/cron.daily
     chown root:root /etc/cron.daily/pupesoft.sh
     chmod 700 /etc/cron.daily/pupesoft.sh
 
@@ -304,7 +295,7 @@ Laitetaan Pupen ajastetut toiminnot päälle. Kopioidaan pupesoft.sh tiedosto cr
 Tarkista, että seuraavien muuttujien arvot ovat oikein:
 
     # Pupesoft asennuksen tiedot
-    POLKU="/var/www/html/pupesoft/"
+    POLKU="/home/devlab/pupesoft/"
     YHTIO="demo"
 
     # Pupesoft varmistuksen tiedot
@@ -314,15 +305,32 @@ Tarkista, että seuraavien muuttujien arvot ovat oikein:
     BACKUPPASS="pupe1"
     BACKUPSAVEDAYS="30"
 
+Lisätään Pupesoft hakemisto Apachen httpd.conf -tiedostoon:
+
+    nano /etc/httpd/conf/httpd.conf
+
+Tiedoston loppuun lisätään rivit:
+
+    <VirtualHost *:80>
+      ServerName   palvelin.devlab.fi
+      DocumentRoot /home/devlab/pupesoft
+      CustomLog    /var/log/httpd/pupesoft_access_log combined
+      ErrorLog     /var/log/httpd/pupesoft_error_log
+    </VirtualHost>
+
+Käynnistä kone uudestaa, jotta varmistetaan, että kaikki palvelut menevät automaattisesti päälle.
+
+    reboot
+
 Asennus on valmis!
 
 Pääset sisään järjestelmään sisään osoitteesta **http://www.palvelin.com/pupesoft** käyttäjätunnuksella **admin**. Salasana on **1234**.
 
 ## [Pupesoftin päivitys](#pupesoftin-paivitys)
 
-Pupesoftin voit päivittää uusimpaan versioon komentoriviltä:
+Pupesoftin voit päivittää uusimpaan versioon komentoriviltä devlab -käyttäjänä:
 
-    bash /var/www/html/pupesoft/svn-pupeen.sh
+    bash /home/devlab/pupesoft/svn-pupeen.sh
 
 ## [Apache SSL asennus](#apache-ssl-asennus)
 
@@ -341,25 +349,25 @@ Editoidaan ssl.conf
 
     nano /etc/httpd/conf.d/ssl.conf
 
-Muokataan seuraavat rivit
+Kommentoi rivit, joilta löytyy sanat
+
+    SSLProtocol
+    SSLCipherSuite
+    SSLCertificateFile
+    SSLCertificateKeyFile
+    SSLCACertificateFile
+
+Lisätään nämä rivit tiedoston loppuun, `</VirtualHost>` rivin jälkeen
 
     SSLCertificateFile     /etc/godaddy/devlab.fi.crt
     SSLCertificateKeyFile  /etc/godaddy/devlab.fi.key
     SSLCACertificateFile   /etc/godaddy/gd_bundle.crt
 
-Kommentoidaan seuraavat rivit jos ne löytyy
-
-    SSLProtocol
-    SSLCipherSuite
-    SSLHonorCipherOrder
-    SSLInsecureRenegotiation
-
-Lisätään tiedoston loppuun, `</VirtualHost>` rivin jälkeen, seuraavat rivit
-
     SSLProtocol -ALL +SSLv3 +TLSv1
     SSLCipherSuite ALL:!ADH:!NULL:!EXP:!SSLv2:!LOW:!MEDIUM:RC4+RSA:+HIGH
     SSLHonorCipherOrder On
     SSLInsecureRenegotiation off
+
     # SSLCompression off    # Tämä tulee uncommentoida jos käytössä on Apache 2.2.24 tai uudempi
 
 Varmista vielä, että kaikki näyttää hyvältä
@@ -370,23 +378,16 @@ Editoidaan httpd.conf
 
     nano /etc/httpd/conf/httpd.conf
 
-Lisätään Virtual hostit filen loppuun
+Lisätään Virtual host filen loppuun
 
-    NameVirtualHost 10.0.0.26:80
-    NameVirtualHost 10.0.0.26:443
-
-    <VirtualHost 10.0.0.26:443>
+    <VirtualHost 10.0.0.1:443>
         SSLEngine on
-        ServerName palvelin.devlab.fi
-        DocumentRoot /var/www/html/pupesoft
+        ServerName   palvelin.devlab.fi
+        DocumentRoot /home/devlab/pupesoft
         CustomLog    /var/log/httpd/pupesoft_access_log combined
         ErrorLog     /var/log/httpd/pupesoft_error_log
 
-        SSLCertificateFile      /etc/godaddy/devlab.fi.crt
-        SSLCertificateKeyFile   /etc/godaddy/devlab.fi.key
-        SSLCertificateChainFile /etc/godaddy/gd_bundle.crt
-
-        <Directory "/var/www/html/pupesoft">
+        <Directory "/home/devlab/pupesoft">
             AuthName Pupesoft
             AuthType Basic
             AuthUserFile /var/www/users
@@ -396,13 +397,6 @@ Lisätään Virtual hostit filen loppuun
             Allow from 82.181.128.118
             Satisfy any
         </Directory>
-    </VirtualHost>
-
-    <VirtualHost 10.0.0.26:80>
-        ServerName 10.0.0.26.2
-        DocumentRoot /var/www/html/pupesoft
-        CustomLog    /var/log/httpd/pupesoft_access_log combined
-        ErrorLog     /var/log/httpd/pupesoft_error_log
     </VirtualHost>
 
 Tehdään käyttäjätunnus palvelimelle
