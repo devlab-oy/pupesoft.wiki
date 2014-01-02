@@ -127,6 +127,7 @@ Parametrit kannattaa säätää oman tarpeen mukaan. Tässä yksi esimerkki, jok
     query_cache_wlock_invalidate = TRUE
     default_week_format          = 3
     binlog-ignore-db             = pupesoft_temporary
+    symbolic-links               = 0
 
 Järjestelmän root-käyttäjän viestit kannattaa ohjata omaan sähköpostiosoitteeseen. Ensimmäiselle riville kirjoitetaan sähköpostiosoite jonne viestit halutaan.
 
@@ -305,7 +306,7 @@ Tarkista, että seuraavien muuttujien arvot ovat oikein:
     BACKUPPASS="pupe1"
     BACKUPSAVEDAYS="30"
 
-Lisätään Pupesoft hakemisto Apachenlle:
+Lisätään Pupesoft hakemisto Apachelle:
 
     nano /etc/httpd/conf.d/pupesoft.conf
 
