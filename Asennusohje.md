@@ -10,18 +10,18 @@ Kun installointi on valmis kirjaudutaan roottina sisään.
 
 Asennetaan EPEL-yum-repo (Extra Packages for Enterprise Linux)
 
-    yum install wget
+    yum install -y wget
     wget http://dl.fedoraproject.org/pub/epel/6/x86_64/epel-release-6-8.noarch.rpm
     rpm -ivh epel-release-6-8.noarch.rpm
     rm -f epel-release-6-8.noarch.rpm
 
 Asennuksen jälkeen päivitetään koko järjestelmä
 
-    yum update
+    yum update -y
 
 Asennetaan tarvittavat paketit
 
-    yum install nano ntp ntpdate ntsysv openssh-clients prelink rdate rsync system-config-firewall-tui \
+    yum install -y nano ntp ntpdate ntsysv openssh-clients prelink rdate rsync system-config-firewall-tui \
     system-config-network-tui tmpwatch traceroute unzip wget yum-plugin-security yum-utils zip sendmail \
     crontabs httpd mod_ssl php php-mysql php-gd php-pear php-mbstring php-xml php-soap mysql man \
     mysql-server mysqltuner perl ImageMagick barcode a2ps sendmail-cf denyhosts cups git pbzip2 ncftp \
@@ -40,7 +40,7 @@ Jos käytössä on Pupesoftin laajennettu logostiikkaprosessi, niin tarvitsemme 
     yum install php-devel gcc make
     pecl channel-update pecl.php.net
     pecl install stats
-    Lisätään rivi "extension=stats.so" php.ini tiedostoon
+    echo "extension=stats.so" > /etc/php.d/stats.ini
 
 Tarvittavat palvelut tulee laittaa käynnistymään automaattisesi koneen bootin yhteydessä:
 
