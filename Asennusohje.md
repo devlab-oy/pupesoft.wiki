@@ -33,11 +33,11 @@ Laitetaan oikea Timezone koneelle
 
 Jos käytössä on Windowsjako-tulostimia, niin tarvitsemme myös Samba paketit
 
-    yum install samba samba-client
+    yum install -y samba samba-client
 
 Jos käytössä on Pupesoftin laajennettu logostiikkaprosessi, niin tarvitsemme myös seuraavat paketit/laajennukset:
 
-    yum install php-devel gcc make
+    yum install -y php-devel gcc make
     pecl channel-update pecl.php.net
     pecl install stats
     echo "extension=stats.so" > /etc/php.d/stats.ini
