@@ -103,10 +103,14 @@ Tässä yksi esimerkki, joka käyttää maksimissaan ~2GB muistia:
     [mysqld]
     default-storage-engine       = myisam
     innodb                       = off
+
     server-id                    = 1
+
+    datadir                      = /var/lib/mysql
     socket                       = /var/lib/mysql/mysql.sock
     log-bin                      = /var/lib/mysql/mysql-bin
-    datadir                      = /var/lib/mysql
+    relay-log                    = /var/lib/mysql/mysql-relay-bin
+    log-error                    = /var/lib/mysql/mysqld-error.log
 
     # Server variables
     binlog-ignore-db             = pupesoft_temporary
