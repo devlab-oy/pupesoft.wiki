@@ -92,42 +92,55 @@ MySQL kannattaa optimoida omaan käyttöön. Tähän voi käyttää esimerkiksi 
 
     nano /etc/my.cnf
 
-Parametrit kannattaa säätää oman tarpeen mukaan. Tässä yksi esimerkki, joka käyttää maksimissaan ~2GB muistia:
+Parametrit kannattaa säätää oman tarpeen mukaan. MySQL muistinkäyttö:
+
+* per_thread = (read_buffer_size + read_rnd_buffer_size + sort_buffer_size + thread_stack + join_buffer_size) * max_connections
+* server_buffers = key_buffer_size + query_cache_size + max_tmp_table_size +  innodb_buffer_pool_size + innodb_additional_mem_pool_size + innodb_log_buffer_size
+* total_possible_used_memory = server_buffers + per_thread
+
+Tässä yksi esimerkki, joka käyttää maksimissaan ~2GB muistia:
 
     [mysqld]
     default-storage-engine       = myisam
     innodb                       = off
+    server-id                    = 1
     socket                       = /var/lib/mysql/mysql.sock
     log-bin                      = /var/lib/mysql/mysql-bin
     datadir                      = /var/lib/mysql
+
+    # Server variables
+    binlog-ignore-db             = pupesoft_temporary
+    default_week_format          = 3
     expire_logs_days             = 7
-    server-id                    = 1
-    max_connections              = 30
-    wait_timeout                 = 600
-    interactive_timeout          = 600
-    key_buffer                   = 500M
-    max_allowed_packet           = 20M
     group_concat_max_len         = 100000
+    interactive_timeout          = 600
+    max_allowed_packet           = 20M
+    max_heap_table_size          = 64M
+    myisam_sort_buffer_size      = 64M
+    open_files_limit             = 4096
+    query_cache_limit            = 2M
+    query_cache_wlock_invalidate = TRUE
+    symbolic-links               = 0
     table_cache                  = 1536
-    sort_buffer_size             = 4M
+    thread_cache_size            = 16
+    tmp_table_size               = 64M
+    wait_timeout                 = 600
+
+    # Slow log
+    slow_query_log               = 1
+    long_query_time              = 2
+    slow_query_log_file          = /var/lib/mysql/mysqld-slow.log
+
+    # Per thread buffers
+    max_connections              = 30
+    join_buffer_size             = 3M
     read_buffer_size             = 4M
     read_rnd_buffer_size         = 2M
-    myisam_sort_buffer_size      = 64M
-    thread_cache_size            = 16
-    thread_concurrency           = 4
-    open_files_limit             = 4096
-    join_buffer_size             = 3M
-    tmp_table_size               = 64M
-    max_heap_table_size          = 64M
+    sort_buffer_size             = 4M
+
+    # Server buffers
+    key_buffer_size              = 500M
     query_cache_size             = 256M
-    query_cache_limit            = 2M
-    slow_query_log               = 1
-    slow_query_log_file          = /var/lib/mysql/mysqld-slow.log
-    long_query_time              = 2
-    query_cache_wlock_invalidate = TRUE
-    default_week_format          = 3
-    binlog-ignore-db             = pupesoft_temporary
-    symbolic-links               = 0
 
 Järjestelmän root-käyttäjän viestit kannattaa ohjata omaan sähköpostiosoitteeseen. Ensimmäiselle riville kirjoitetaan sähköpostiosoite jonne viestit halutaan.
 
