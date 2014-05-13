@@ -42,6 +42,14 @@ Jos käytössä on Pupesoftin laajennettu logostiikkaprosessi, niin tarvitsemme 
     pecl install stats
     echo "extension=stats.so" > /etc/php.d/stats.ini
 
+Jos on käytössä Pupesoftin hälyrajoihin perustuvat siirtokehotukset:
+
+    yum install ruby rubygems ruby-devel
+    gem update -d --system
+    gem update -N
+    gem install -N json
+    gem install -N -v 0.12.0 prawn
+
 Tarvittavat palvelut tulee laittaa käynnistymään automaattisesi koneen bootin yhteydessä:
 
     chkconfig cups on
