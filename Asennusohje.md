@@ -106,17 +106,28 @@ Parametrit kannattaa säätää oman tarpeen mukaan. MySQL muistinkäyttö:
 * server_buffers = key_buffer_size + query_cache_size + max_tmp_table_size +  innodb_buffer_pool_size + innodb_additional_mem_pool_size + innodb_log_buffer_size
 * total_possible_used_memory = server_buffers + per_thread
 
-MySQL indeksit tulisi mahtua muistiin, joten aseta riittävä arvo `key_buffer_size` -parametrille. Tällä kyselyllä saa sopivan arvon perustuen indeksien tämänhetkiseen kokoon:
+MyISAM indeksit tulisi mahtua muistiin, joten aseta riittävä arvo `key_buffer_size` -parametrille. Tällä kyselyllä saa sopivan arvon perustuen indeksien tämänhetkiseen kokoon:
 
 ```sql
 SELECT
-concat(ceil(sum(index_length) * 1.10 / 1024 / 1024), 'M') as 'key_buffer_size'
+concat(ceil(sum(index_length) * 1.10 / 1024 / 1024), 'M')
+as 'key_buffer_size'
 FROM information_schema.tables
 WHERE table_schema not in ('information_schema', 'performance_schema')
 AND engine = 'myisam';
 ```
 
-Tässä yksi esimerkki, joka käyttää maksimissaan ~2GB muistia:
+Jos käytössä on InnoDB kantoja, tulisi data + indeksit mahtua `innodb_buffer_pool_size` -pooliin. Tällä kyselyllä saa sopivan arvon perustuen tietokannan tämänhetkiseen kokoon:
+
+```sql
+SELECT concat(ceil(sum(data_length + index_length) * 1.10 / 1024 / 1024), 'M')
+as 'innodb_buffer_pool_size'
+FROM information_schema.tables
+WHERE table_schema not in ('information_schema', 'performance_schema')
+AND engine = 'innodb';
+```
+
+Tässä yksi esimerkki, joka käyttää vain MyISAM engineä ja maksimissaan ~2GB muistia:
 
     [mysqld]
     default-storage-engine       = myisam
