@@ -106,6 +106,20 @@ Parametrit kannattaa säätää oman tarpeen mukaan. MySQL muistinkäyttö:
 * server_buffers = key_buffer_size + query_cache_size + max_tmp_table_size +  innodb_buffer_pool_size + innodb_additional_mem_pool_size + innodb_log_buffer_size
 * total_possible_used_memory = server_buffers + per_thread
 
+Tällä reseptillä voidaan laskea sopivat arvot key_buffer_size-parametrille:
+
+* Summaa kaikkien MyISAM taulujen index_length-tiedot ja aseta key_buffer_size maksimissaan sen kokoiseksi. 
+
+     SELECT ENGINE,
+     ROUND(SUM(data_length) /1024/1024, 1) AS "Data MB",
+     ROUND(SUM(index_length)/1024/1024, 1) AS "Index MB",
+     ROUND(SUM(data_length + index_length)/1024/1024, 1) AS "Total MB",
+     COUNT(*) "Num Tables"
+     FROM INFORMATION_SCHEMA.TABLES
+     WHERE table_schema not in ("information_schema", "performance_schema")
+     GROUP BY ENGINE;
+
+
 Tässä yksi esimerkki, joka käyttää maksimissaan ~2GB muistia:
 
     [mysqld]
