@@ -109,7 +109,8 @@ Parametrit kannattaa säätää oman tarpeen mukaan. MySQL muistinkäyttö:
 MySQL indeksit tulisi mahtua muistiin, joten aseta riittävä arvo `key_buffer_size` -parametrille. Tällä kyselyllä saa sopivan arvon perustuen indeksien tämänhetkiseen kokoon:
 
 ```sql
-SELECT concat(ceil(sum(index_length) * 1.10 / 1024 / 1024), 'M') as 'key_buffer_size'
+SELECT
+concat(ceil(sum(index_length) * 1.10 / 1024 / 1024), 'M') as 'key_buffer_size'
 FROM information_schema.tables
 WHERE table_schema not in ('information_schema', 'performance_schema')
 AND engine = 'myisam';
