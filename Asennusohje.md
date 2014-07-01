@@ -25,7 +25,7 @@ Asennetaan tarvittavat paketit
     system-config-network-tui tmpwatch traceroute unzip wget yum-plugin-security yum-utils zip sendmail \
     crontabs httpd mod_ssl php php-mysql php-gd php-pear php-mbstring php-xml php-soap mysql man \
     mysql-server mysqltuner perl ImageMagick barcode a2ps sendmail-cf denyhosts cups git pbzip2 ncftp \
-    system-config-printer xorg-x11-xauth php-ZendFramework-Pdf ncftp mcrypt ghostscript s3cmd
+    system-config-printer xorg-x11-xauth php-ZendFramework-Pdf ncftp mcrypt php-mcrypt ghostscript s3cmd
 
 Laitetaan oikea Timezone koneelle
 
