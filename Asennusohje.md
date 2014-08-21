@@ -460,10 +460,14 @@ Sammuta Slave-koneen MySQL komentoriviltä:
 
 Lisää Slave-koneen /etc/my.cnf tiedostoon seuraavat rivit [mysqld] -osion alle:
 
-    log-bin
     server-id = 2
     replicate-do-db=pupesoft
     replicate-wild-ignore-table=pupesoft.temporary_%
+
+Jos haluat rakentaa slave ketjuja, pitää slavella olla bin log ja sinne pitää päivittää updatet. Lisää silloin /etc/my.cnf tiedostoon myös rivit:
+
+    log-bin
+    log-slave-updates
 
 Starttaa Master-koneen MySQL ja anna käyttöoikeudet Slave-koneelle. Korvaa käyttäjä, salasana ja hostname sopivilla arvoilla.
 
