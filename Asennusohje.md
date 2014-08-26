@@ -21,11 +21,14 @@ Asennuksen jälkeen päivitetään koko järjestelmä
 
 Asennetaan tarvittavat paketit
 
-    yum install -y nano ntp ntpdate ntsysv openssh-clients prelink rdate rsync system-config-firewall-tui \
-    system-config-network-tui tmpwatch traceroute unzip wget yum-plugin-security yum-utils zip sendmail \
-    crontabs httpd mod_ssl php php-mysql php-gd php-pear php-mbstring php-xml php-soap mysql man \
-    mysql-server mysqltuner perl ImageMagick barcode a2ps sendmail-cf denyhosts cups git pbzip2 ncftp \
-    system-config-printer xorg-x11-xauth php-ZendFramework-Pdf ncftp mcrypt php-mcrypt ghostscript s3cmd
+    yum install -y nano ntp ntpdate ntsysv openssh-clients prelink rdate \
+    rsync system-config-firewall-tui system-config-network-tui tmpwatch \
+    traceroute unzip wget yum-plugin-security yum-utils zip sendmail \
+    crontabs httpd mod_ssl php php-mysql php-gd php-pear php-mbstring \
+    php-xml php-soap mysql man mysql-server mysqltuner perl ImageMagick \
+    barcode a2ps sendmail-cf denyhosts cups git pbzip2 ncftp \
+    system-config-printer xorg-x11-xauth php-ZendFramework-Pdf \
+    ncftp mcrypt php-mcrypt ghostscript s3cmd
 
 Laitetaan oikea Timezone koneelle
 
@@ -218,14 +221,19 @@ Käynnistetään MySQL ja tehdään siitä tietoturvallinen. Vastataan kaikkiin 
     service mysqld start
     mysql_secure_installation
 
-Kirjaudutaan MySQL:lään sisään, annetaan seuraavat komennot:
+Kirjaudutaan MySQL:lään sisään
 
     mysql -u root -p mysql
-    create database pupesoft default character set latin1;
-    grant all on pupesoft.* to 'pupesoft'@'localhost' identified by 'salasana';
-    grant reload, replication client on *.* to 'pupesoft'@'localhost' identified by 'salasana';
-    flush privileges;
-    exit
+
+Aannetaan seuraavat komennot
+
+```sql
+create database pupesoft default character set latin1;
+grant all on pupesoft.* to 'pupesoft'@'localhost' identified by 'salasana';
+grant reload, replication client on *.* to 'pupesoft'@'localhost' identified by 'salasana';
+flush privileges;
+exit
+```
 
 Asennetaan Excel-kirjasto. Pupesoft käyttää Excel-tiedostojen luontiin ja lukemiseen [PHPExcel](http://www.phpexcel.net/) kirjastoa.
 
@@ -294,27 +302,31 @@ Lopuksi luodaan ohjelman vaatima salasanatiedosto:
 
 Kopioi seuraava teksti salasanat.php tiedostoon ja anna muuttujille asennukseesi sopivat arvot.
 
-    <?php
+```php
+<?php
 
-    date_default_timezone_set('Europe/Helsinki');
+date_default_timezone_set('Europe/Helsinki');
 
-    $dbhost     = 'mysqlpalvelin';
-    $dbuser     = 'mysqlkayttaja';
-    $dbpass     = 'mysqlsalasana';
-    $dbkanta    = 'pupesoft';
+$dbhost  = 'mysqlpalvelin';
+$dbuser  = 'mysqlkayttaja';
+$dbpass  = 'mysqlsalasana';
+$dbkanta = 'pupesoft';
 
-    $palvelin = 'http://www.palvelin.com/pupesoft/';
+$palvelin = 'http://www.palvelin.com/pupesoft/';
 
-    if (isset($_SERVER['SERVER_PORT']) and $_SERVER['SERVER_PORT'] == '443') {
-      $palvelin = 'https://www.palvelin.com/pupesoft/';
-    }
+if (isset($_SERVER['SERVER_PORT']) and $_SERVER['SERVER_PORT'] == '443') {
+  $palvelin = 'https://www.palvelin.com/pupesoft/';
+}
+```
 
 Mikäli haluat, että Pupen temporary tablet luodaan omaan tietokantaan, niin määrittele myös nämä salasanat.php:seen: (Huomioi, että binlog-ignore-db parametriin ja $tempdbkanta kohtaan määritellään sama arvo)
 
-    $tempdbhost     = 'mysqltemppalvelin';
-    $tempdbuser     = 'mysqltempkayttaja';
-    $tempdbpass     = 'mysqltempsalasana';
-    $tempdbkanta    = 'pupesoft_temporary';
+```php
+$tempdbhost  = 'mysqltemppalvelin';
+$tempdbuser  = 'mysqltempkayttaja';
+$tempdbpass  = 'mysqltempsalasana';
+$tempdbkanta = 'pupesoft_temporary';
+```
 
 Hoidetaan tiedostojen oikeudet kuntoon:
 
@@ -341,16 +353,18 @@ Laitetaan Pupen ajastetut toiminnot päälle. Kopioidaan pupesoft.sh tiedosto cr
 
 Tarkista, että seuraavien muuttujien arvot ovat oikein:
 
-    # Pupesoft asennuksen tiedot
-    POLKU="/home/devlab/pupesoft/"
-    YHTIO="demo"
+```bash
+# Pupesoft asennuksen tiedot
+POLKU="/home/devlab/pupesoft/"
+YHTIO="demo"
 
-    # Pupesoft varmistuksen tiedot
-    BACKUPDIR="/home/devlab/backup/yhtio-backup"
-    BACKUPDB="pupesoft"
-    BACKUPUSER="pupe"
-    BACKUPPASS="pupe1"
-    BACKUPSAVEDAYS="30"
+# Pupesoft varmistuksen tiedot
+BACKUPDIR="/home/devlab/backup/yhtio-backup"
+BACKUPDB="pupesoft"
+BACKUPUSER="pupe"
+BACKUPPASS="pupe1"
+BACKUPSAVEDAYS="30"
+```
 
 Lisätään Pupesoft hakemisto Apachelle:
 
@@ -358,12 +372,14 @@ Lisätään Pupesoft hakemisto Apachelle:
 
 Laitetaan tiedostoon rivit:
 
-    <VirtualHost *:80>
-      ServerName   palvelin.devlab.fi
-      DocumentRoot /home/devlab/pupesoft
-      CustomLog    /var/log/httpd/pupesoft_access_log combined
-      ErrorLog     /var/log/httpd/pupesoft_error_log
-    </VirtualHost>
+```apache
+<VirtualHost *:80>
+  ServerName   palvelin.devlab.fi
+  DocumentRoot /home/devlab/pupesoft
+  CustomLog    /var/log/httpd/pupesoft_access_log combined
+  ErrorLog     /var/log/httpd/pupesoft_error_log
+</VirtualHost>
+```
 
 Käynnistä kone uudestaan, jotta varmistetaan, että kaikki palvelut menevät bootissa päälle.
 
@@ -398,35 +414,38 @@ Editoidaan Pupesoft Apache configuraatiota
 
 Lisätään nämä rivit tiedoston loppuun
 
-    SSLCertificateFile     /etc/godaddy/devlab.fi.crt
-    SSLCertificateKeyFile  /etc/godaddy/devlab.fi.key
-    SSLCACertificateFile   /etc/godaddy/gd_bundle.crt
+```apache
+SSLCertificateFile     /etc/godaddy/devlab.fi.crt
+SSLCertificateKeyFile  /etc/godaddy/devlab.fi.key
+SSLCACertificateFile   /etc/godaddy/gd_bundle.crt
 
-    SSLProtocol -ALL +SSLv3 +TLSv1
-    SSLCipherSuite ALL:!ADH:!NULL:!EXP:!SSLv2:!LOW:!MEDIUM:RC4+RSA:+HIGH
-    SSLHonorCipherOrder On
-    SSLInsecureRenegotiation off
+SSLProtocol -ALL +SSLv3 +TLSv1
+SSLCipherSuite ALL:!ADH:!NULL:!EXP:!SSLv2:!LOW:!MEDIUM:RC4+RSA:+HIGH
+SSLHonorCipherOrder On
+SSLInsecureRenegotiation off
 
-    # SSLCompression off    # Tämä tulee uncommentoida jos käytössä on Apache 2.2.24 tai uudempi
+# SSLCompression off    # Tämä tulee uncommentoida jos käytössä on Apache 2.2.24 tai uudempi
 
-    <VirtualHost 10.0.0.1:443>
-        SSLEngine on
-        ServerName   palvelin.devlab.fi
-        DocumentRoot /home/devlab/pupesoft
-        CustomLog    /var/log/httpd/pupesoft_access_log combined
-        ErrorLog     /var/log/httpd/pupesoft_error_log
+<VirtualHost 10.0.0.1:443>
+    SSLEngine on
+    ServerName   palvelin.devlab.fi
+    DocumentRoot /home/devlab/pupesoft
+    CustomLog    /var/log/httpd/pupesoft_access_log combined
+    ErrorLog     /var/log/httpd/pupesoft_error_log
 
-        <Directory "/home/devlab/pupesoft">
-            AuthName Pupesoft
-            AuthType Basic
-            AuthUserFile /var/www/users
-            Require valid-user
-            Order allow,deny
-            Allow from 10.0.0
-            Allow from 82.181.128.118
-            Satisfy any
-        </Directory>
-    </VirtualHost>
+    <Directory "/home/devlab/pupesoft">
+        AuthName Pupesoft
+        AuthType Basic
+        AuthUserFile /var/www/users
+        Require valid-user
+        Order allow,deny
+        Allow from 10.0.0
+        Allow from 82.181.128.118
+        Satisfy any
+    </Directory>
+</VirtualHost>
+```
+
 
 Tehdään käyttäjätunnus palvelimelle
 
@@ -471,15 +490,21 @@ Jos haluat rakentaa slave ketjuja, pitää slavella olla bin log ja sinne pitä�
 
 Starttaa Master-koneen MySQL ja anna käyttöoikeudet Slave-koneelle. Korvaa käyttäjä, salasana ja hostname sopivilla arvoilla.
 
-    grant replication slave on *.* to 'kayttaja'@'slave_hostname' identified by 'salasana';
+```sql
+grant replication slave on *.* to 'kayttaja'@'slave_hostname' identified by 'salasana';
+```
 
 Oikeudet otetaan käyttöön Master-koneella komennolla:
 
-    flush privileges;
+```sql
+flush privileges;
+```
 
 Lukitaan Master tietokanta, jotta saadaan tietokanta kopioitua:
 
-    flush tables with read lock;
+```sql
+flush tables with read lock;
+```
 
 Kopioidaan Master-koneen tietokanta Slave-koneelle käyttäen scp komentoa:
 
@@ -487,13 +512,17 @@ Kopioidaan Master-koneen tietokanta Slave-koneelle käyttäen scp komentoa:
 
 Katsotaan Master-tietokannan tila:
 
-    show master status;
+```sql
+show master status;
+```
 
 Tästä pitää ottaa talteen tiedostonimi sekä tietokannan positio. esim; tiedosto: master-bin.006 ja positio: 96150
 
 Vapautetaan Masteri-tietokannat
 
-    unlock tables;
+```sql
+unlock tables;
+```
 
 Muuta Slave-tietokannan oikeudet oikeiksi:
 
@@ -505,16 +534,22 @@ Starttaa Slave-koneen MySQL:
 
 Anna Slave-koneelle seuraava MySQL käsky, johon tulee Master-koneen osoite, aikeisemmin tekemäsi käyttäjän tiedot sekä MASTER\_LOG\_FILE:n arvo korvataan tiedostonimellä ja MASTER\_LOG\_POS:n arvo korvataan positiolla:
 
-    change master to MASTER_HOST='master_hostname', MASTER_USER='kayttaja', MASTER_PASSWORD='salasana', MASTER_LOG_FILE='master-bin.006', MASTER_LOG_POS=96150;
+```sql
+change master to MASTER_HOST='master_hostname', MASTER_USER='kayttaja', MASTER_PASSWORD='salasana', MASTER_LOG_FILE='master-bin.006', MASTER_LOG_POS=96150;
+```
 
 Sen jälkeen käynnistetään Slave komennolla:
 
-    start slave;
+```sql
+start slave;
+```
 
 Luodaan tarvittavat käyttöoikeudet, jotta Pupesta voi tehdä selectejä slave-kantaan:
 
-    grant select on pupesoft.* to 'pupesoft_slave'@'pupe_hostname' identified by 'salasana';
-    grant replication client on *.* to 'pupesoft_slave'@'pupe_hostname' identified by 'salasana';
+```sql
+grant select on pupesoft.* to 'pupesoft_slave'@'pupe_hostname' identified by 'salasana';
+grant replication client on *.* to 'pupesoft_slave'@'pupe_hostname' identified by 'salasana';
+```
 
 ## [GNUPG salauksen asentaminen](#gnupg-salauksen-asentaminen)
 
