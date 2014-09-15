@@ -1,2 +1,0 @@
-S=suoritus
-T=Luottotappio
