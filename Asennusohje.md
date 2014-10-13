@@ -28,7 +28,8 @@ Asennetaan tarvittavat paketit
     php-xml php-soap mysql man mysql-server mysqltuner perl ImageMagick \
     barcode a2ps sendmail-cf denyhosts cups git pbzip2 ncftp \
     system-config-printer xorg-x11-xauth php-ZendFramework-Pdf \
-    ncftp mcrypt php-mcrypt ghostscript s3cmd
+    ncftp mcrypt php-mcrypt ghostscript s3cmd php-devel gcc make \
+    recode foomatic hpijs hplip ruby rubygems ruby-devel
 
 Laitetaan oikea Timezone koneelle
 
@@ -38,16 +39,14 @@ Jos käytössä on Windowsjako-tulostimia, niin tarvitsemme myös Samba paketit
 
     yum install -y samba samba-client
 
-Jos käytössä on Pupesoftin laajennettu logostiikkaprosessi, niin tarvitsemme myös seuraavat paketit/laajennukset:
+Asennetaan PHP stats -kirjasto.
 
-    yum install -y php-devel gcc make
     pecl channel-update pecl.php.net
     pecl install stats
     echo "extension=stats.so" > /etc/php.d/stats.ini
 
-Jos on käytössä Pupesoftin hälyrajoihin perustuvat siirtokehotukset:
+Asennetaan prawn -kirjato.
 
-    yum install ruby rubygems ruby-devel
     gem update -d --system
     gem update -N
     gem install -N json
@@ -69,7 +68,6 @@ Huolehdi että Firewall on enabled. Tämän jälkeen valitse Customize. Seuraava
 
     SSH
     Secure WWW (HTTPS)
-    WWW (HTTP)
 
 Tämän jälkeen paina Forward ja Close. Hyväksy ja tallenna muutokset.
 
@@ -95,7 +93,7 @@ Sallitaan sudo vain valikoiduille käyttäjille (group sudoers). Kirjoita viimei
     # Allow members of group sudoers to execute any command
     %sudoers ALL=(ALL) ALL
 
-Poistetaan selinux käytöstä, varmistetaan että SELINUX rivillä lukee `SELINUX=disabled`
+Poistetaan selinux käytöstä, varmistetaan että SELINUX rivillä lukee `SELINUX=disabled`. Jos SELINUX ei ollut disabled, boottaa kone kun olet disabloinut SELINUXin.
 
     nano /etc/sysconfig/selinux
 
@@ -366,6 +364,25 @@ BACKUPPASS="pupe1"
 BACKUPSAVEDAYS="30"
 ```
 
+Lisätään Apache SSL tiedosto:
+
+    nano /etc/httpd/conf.d/apache-ssl.conf
+
+Laitetaan tiedostoon rivit:
+
+```apache
+SSLProtocol -ALL +SSLv3 +TLSv1
+SSLCipherSuite ALL:!ADH:!NULL:!EXP:!SSLv2:!LOW:!MEDIUM:RC4+RSA:+HIGH
+SSLHonorCipherOrder On
+SSLInsecureRenegotiation off
+
+# Tämä tulee uncommentoida jos käytössä on Apache 2.2.24 tai uudempi
+# SSLCompression off
+
+# Laita tähän palvelimen IP -osoite
+NameVirtualHost 10.0.0.1:443
+```
+
 Lisätään Pupesoft hakemisto Apachelle:
 
     nano /etc/httpd/conf.d/pupesoft.conf
@@ -373,65 +390,19 @@ Lisätään Pupesoft hakemisto Apachelle:
 Laitetaan tiedostoon rivit:
 
 ```apache
-<VirtualHost *:80>
-  ServerName   palvelin.devlab.fi
-  DocumentRoot /home/devlab/pupesoft
-  CustomLog    /var/log/httpd/pupesoft_access_log combined
-  ErrorLog     /var/log/httpd/pupesoft_error_log
-</VirtualHost>
-```
-
-Käynnistä kone uudestaan, jotta varmistetaan, että kaikki palvelut menevät bootissa päälle.
-
-    reboot
-
-Asennus on valmis!
-
-Pääset sisään järjestelmään sisään osoitteesta **http://www.palvelin.com/pupesoft** käyttäjätunnuksella **admin**. Salasana on **1234**.
-
-## [Pupesoftin päivitys](#pupesoftin-paivitys)
-
-Pupesoftin voit päivittää uusimpaan versioon komentoriviltä devlab -käyttäjänä:
-
-    bash /home/devlab/pupesoft/svn-pupeen.sh
-
-## [Apache SSL asennus](#apache-ssl-asennus)
-
-Siirretään sertifikaattitiedostot SCP:llä palvelimelle:
-
-    scp devlab.fi.crt devlab.fi.key gd_bundle.crt user@palvelin.com:
-
-Tehdään sertifikaattitiedostoille hakemisto ja laitetaan sen oikeudet
-
-    mkdir /etc/godaddy
-    mv devlab.fi.crt devlab.fi.key gd_bundle.crt /etc/godaddy/
-    chown root: /etc/godaddy/*
-    chmod 600 /etc/godaddy/*
-
-Editoidaan Pupesoft Apache configuraatiota
-
-    nano /etc/httpd/conf.d/pupesoft.conf
-
-Lisätään nämä rivit tiedoston loppuun
-
-```apache
-SSLCertificateFile     /etc/godaddy/devlab.fi.crt
-SSLCertificateKeyFile  /etc/godaddy/devlab.fi.key
-SSLCACertificateFile   /etc/godaddy/gd_bundle.crt
-
-SSLProtocol -ALL +SSLv3 +TLSv1
-SSLCipherSuite ALL:!ADH:!NULL:!EXP:!SSLv2:!LOW:!MEDIUM:RC4+RSA:+HIGH
-SSLHonorCipherOrder On
-SSLInsecureRenegotiation off
-
-# SSLCompression off    # Tämä tulee uncommentoida jos käytössä on Apache 2.2.24 tai uudempi
-
+# Laita tähän palvelimen IP -osoite
 <VirtualHost 10.0.0.1:443>
     SSLEngine on
+    # Laita tähän palvelimen domain nimi
     ServerName   palvelin.devlab.fi
     DocumentRoot /home/devlab/pupesoft
     CustomLog    /var/log/httpd/pupesoft_access_log combined
     ErrorLog     /var/log/httpd/pupesoft_error_log
+
+    # Jos käytät omia sertifikaatteja, anna niiden tiedot kuten alla
+    # SSLCertificateFile     /etc/ssl/certs/devlab.fi.crt
+    # SSLCertificateKeyFile  /etc/ssl/certs/devlab.fi.key
+    # SSLCACertificateFile   /etc/ssl/certs/gd_bundle.crt
 
     <Directory "/home/devlab/pupesoft">
         AuthName Pupesoft
@@ -439,22 +410,31 @@ SSLInsecureRenegotiation off
         AuthUserFile /var/www/users
         Require valid-user
         Order allow,deny
+        # Laita tähän oma private verkko
         Allow from 10.0.0
-        Allow from 82.181.128.118
         Satisfy any
     </Directory>
 </VirtualHost>
 ```
 
-
-Tehdään käyttäjätunnus palvelimelle
+Tehdään käyttäjätunnus palvelimelle, käyttäjätunnus/salasana tulee antaa kun kirjaudataan Pupesoftiin private verkon ulkopuolelta.
 
     openssl rand -base64 21                    # generoidaan hyvä salasana
     htpasswd -c /var/www/users käyttäjätunnus
 
-Käynnitestetään apache uudestaan
+Käynnistä kone uudestaan, jotta varmistetaan, että kaikki palvelut menevät bootissa päälle.
 
-    service httpd restart
+    reboot
+
+Asennus on valmis!
+
+Pääset sisään järjestelmään sisään osoitteesta **https://palvelin.devlab.fi** käyttäjätunnuksella **admin**. Salasana on **1234**.
+
+## [Pupesoftin päivitys](#pupesoftin-paivitys)
+
+Pupesoftin voit päivittää uusimpaan versioon komentoriviltä devlab -käyttäjänä:
+
+    bash /home/devlab/pupesoft/svn-pupeen.sh
 
 ## [MySQL Replikoinnin Asennus](#mysql-replikoinnin-asennus)
 
