@@ -301,9 +301,11 @@ Asennetaan passenger:
     rbenv rehash
     passenger-install-apache2-module --languages 'ruby' --auto
 
+**HUOM! Kirjaudu sisään root -käyttäjänä.**
+
 Tehdään passenger.conf tiedosto:
 
-    /etc/httpd/conf.d/passenger.conf
+    nano /etc/httpd/conf.d/passenger.conf
 
 Laitetaan tiedostoon tiedot (jotka lukee passenger-install-apache2-module komennon lopuksi):
 
@@ -324,6 +326,8 @@ Tehdään asennukselle oma käyttäjä devlab ja lisätään se sshers ja sudoer
     useradd devlab
     passwd devlab
     usermod -a -G sshers,sudoers devlab
+
+**HUOM! Kirjaudu sisään devlab -käyttäjänä.**
 
 Haetaan uusin versio Pupesoftista. Komentoriviltä:
 
@@ -407,6 +411,8 @@ Hoidetaan tiedostojen oikeudet kuntoon:
 Haetaan tarvittavat gemit:
 
     bash /home/devlab/pupenext/update.sh autopupe
+
+**HUOM! Kirjaudu sisään root -käyttäjänä.**
 
 Laitetaan Pupen ajastetut toiminnot päälle. Kopioidaan pupesoft.sh tiedosto cron.daily-hakemistoon ja annetaan sille execute oikeudet. Tehdään backup ja verkkolasku dirikka. Sitten muokataan tiedostoa:
 
