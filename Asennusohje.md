@@ -29,7 +29,10 @@ Asennetaan tarvittavat paketit
     barcode a2ps sendmail-cf denyhosts cups git pbzip2 ncftp \
     system-config-printer xorg-x11-xauth php-ZendFramework-Pdf \
     ncftp mcrypt php-mcrypt ghostscript s3cmd php-devel gcc make \
-    recode foomatic hpijs hplip ruby rubygems ruby-devel
+    recode foomatic hpijs hplip ruby rubygems ruby-devel apr-devel
+    apr-util-devel curl-devel gcc gcc-c++ git httpd-devel \
+    ImageMagick-devel libxml2-devel libxslt-devel memcached mysql-devel \
+    openssl-devel python-devel readline-devel sqlite-devel redis
 
 Laitetaan oikea Timezone koneelle
 
@@ -59,6 +62,8 @@ Tarvittavat palvelut tulee laittaa käynnistymään automaattisesi koneen bootin
     chkconfig httpd on
     chkconfig mysqld on
     chkconfig sshd on
+    chkconfig redis on
+    chkconfig memcached on
 
 Seuraavaksi konfiguroidaan palomuuri.
 
@@ -267,9 +272,52 @@ Anacron poistetaan käytöstä siten, että /etc/anacrontab tiedostosta poisteta
     echo -n > /etc/cron.d/0hourly
     echo -n > /etc/cron.d/anacron
 
-Nyt olemme saaneet LAMP ympäristön onnistuneesti asennettua!
+**HUOM! Kirjaudu sisään devlab -käyttäjänä.**
+
+Asennetaan rbenv:
+
+    git clone https://github.com/sstephenson/rbenv.git /home/devlab/.rbenv
+    git clone https://github.com/sstephenson/ruby-build.git /home/devlab/.rbenv/plugins/ruby-build
+    curl --silent -L https://raw.githubusercontent.com/jonikanerva/dotfiles/master/devlab-rails.sh | bash
+
+Asennetaan ruby:
+
+    source ~/.bash_profile
+    rbenv install 2.1.1
+    rbenv global 2.1.1
+
+Asennetaan rails + bundler:
+
+    source ~/.bash_profile
+    gem update --system
+    gem update
+    gem cleanup
+    gem install rails bundler
+    rbenv rehash
+
+Asennetaan passenger:
+
+    gem install passenger -v 4.0.38
+    rbenv rehash
+    passenger-install-apache2-module --languages 'ruby' --auto
+
+Tehdään passenger.conf tiedosto:
+
+    /etc/httpd/conf.d/passenger.conf
+
+Laitetaan tiedostoon tiedot (jotka lukee passenger-install-apache2-module komennon lopuksi):
+
+    LoadModule passenger_module /home/devlab/.rbenv/versions/2.1.1/lib/ruby/gems/2.1.0/gems/passenger-4.0.38/buildout/apache2/mod_passenger.so
+    <IfModule mod_passenger.c>
+      PassengerRoot /home/devlab/.rbenv/versions/2.1.1/lib/ruby/gems/2.1.0/gems/passenger-4.0.38
+      PassengerDefaultRuby /home/devlab/.rbenv/versions/2.1.1/bin/ruby
+    </IfModule>
+
+Nyt olemme saaneet ympäristön onnistuneesti asennettua!
 
 ## [Pupesoft](#pupesoft)
+
+**HUOM! Kirjaudu sisään root -käyttäjänä.**
 
 Tehdään asennukselle oma käyttäjä devlab ja lisätään se sshers ja sudoers grouppeihin. Tehdään asennus kuitekin loppuun root-käyttäjällä.
 
@@ -280,6 +328,8 @@ Tehdään asennukselle oma käyttäjä devlab ja lisätään se sshers ja sudoer
 Haetaan uusin versio Pupesoftista. Komentoriviltä:
 
     git clone https://github.com/devlab-oy/pupesoft.git /home/devlab/pupesoft/
+    git clone https://github.com/devlab-oy/pupenext.git /home/devlab/pupenext/
+    ln -s /home/devlab/pupenext/public /home/devlab/pupesoft/pupenext
 
 Haetaan referenssitietokanta sekä alkudata:
 
@@ -294,14 +344,14 @@ Luetaan tietokannan kuvaus sekä alkudata sisään tietokantaan:
     mysql -u kayttajanimi --password=salasana pupesoft < referenssitietokantakuvaus.sql
     mysql -u kayttajanimi --password=salasana pupesoft < referenssidata.sql
 
-Lopuksi luodaan ohjelman vaatima salasanatiedosto:
+Luodaan ohjelman vaatima salasanatiedosto:
 
     nano /home/devlab/pupesoft/inc/salasanat.php
 
 Kopioi seuraava teksti salasanat.php tiedostoon ja anna muuttujille asennukseesi sopivat arvot.
 
 ```php
-<?php
+&gt;?php
 
 date_default_timezone_set('Europe/Helsinki');
 
@@ -326,12 +376,37 @@ $tempdbpass  = 'mysqltempsalasana';
 $tempdbkanta = 'pupesoft_temporary';
 ```
 
+Generoidaan ohjalmen vaatima secret 'salt', kopioi se clipboardiisi:
+
+    ruby -e "require 'securerandom'; puts SecureRandom.hex 64"
+
+Luodaan ohjelman vaatima envinronment tiedosto:
+
+    nano /home/devlab/pupenext/.env
+
+Kopioi seuraava teksti salasanat.php tiedostoon ja anna muuttujille asennukseesi sopivat arvot.
+
+```ruby
+# Pastea tämän muuttujan arvoksi generoimase secret 'salt'
+SECRET_KEY_BASE=paste_secret_salt_here
+
+PUPESOFT_PRODUCTION_HOSTNAME=mysqlpalvelin
+PUPESOFT_PRODUCTION_USERNAME=mysqlkayttaja
+PUPESOFT_PRODUCTION_PASSWORD=mysqlsalasana
+PUPESOFT_PRODUCTION_DATABASE=pupesoft
+```
+
 Hoidetaan tiedostojen oikeudet kuntoon:
 
     chown -R devlab:apache /home/devlab/pupesoft
+    chown -R devlab:devlab /home/devlab/pupenext
     chmod 701 /home/devlab
     chmod -R 750 /home/devlab/pupesoft
     chmod -R 770 /home/devlab/pupesoft/dataout /home/devlab/pupesoft/datain
+
+Haetaan tarvittavat gemit:
+
+    bash /home/devlab/pupenext/update.sh autopupe
 
 Laitetaan Pupen ajastetut toiminnot päälle. Kopioidaan pupesoft.sh tiedosto cron.daily-hakemistoon ja annetaan sille execute oikeudet. Tehdään backup ja verkkolasku dirikka. Sitten muokataan tiedostoa:
 
@@ -414,6 +489,23 @@ Laitetaan tiedostoon rivit:
         Allow from 10.0.0
         Satisfy any
     </Directory>
+
+    # Rails aplikaatio asetukset. Näkyy osoitteessa https://palvelin.devlab.fi/pupenext
+
+    RailsBaseURI /pupenext
+
+    <Directory /home/devlab/pupenext/public>
+      AllowOverride all
+      Options -MultiViews
+    </Directory>
+
+    <Location /pupenext/assets/>
+      Header unset ETag
+      FileETag None
+      ExpiresActive On
+      ExpiresDefault "access plus 1 year"
+    </Location>
+
 </VirtualHost>
 ```
 
@@ -434,7 +526,7 @@ Pääset sisään järjestelmään sisään osoitteesta **https://palvelin.devla
 
 Pupesoftin voit päivittää uusimpaan versioon komentoriviltä devlab -käyttäjänä:
 
-    bash /home/devlab/pupesoft/svn-pupeen.sh
+    bash /home/devlab/pupesoft/svn-pupeen.sh && bash /home/devlab/pupenext/update.sh
 
 ## [MySQL Replikoinnin Asennus](#mysql-replikoinnin-asennus)
 
