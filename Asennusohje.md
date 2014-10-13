@@ -351,7 +351,7 @@ Luodaan ohjelman vaatima salasanatiedosto:
 Kopioi seuraava teksti salasanat.php tiedostoon ja anna muuttujille asennukseesi sopivat arvot.
 
 ```php
-&gt;?php
+<?php
 
 date_default_timezone_set('Europe/Helsinki');
 
