@@ -224,11 +224,11 @@ Käynnistetään MySQL ja tehdään siitä tietoturvallinen. Vastataan kaikkiin 
     service mysqld start
     mysql_secure_installation
 
-Kirjaudutaan MySQL:lään sisään
+Kirjaudutaan MySQL:ään sisään
 
     mysql -u root -p mysql
 
-Aannetaan seuraavat komennot
+Annetaan seuraavat komennot
 
 ```sql
 create database pupesoft default character set latin1;
