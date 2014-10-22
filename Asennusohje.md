@@ -421,8 +421,8 @@ Laitetaan Pupen ajastetut toiminnot päälle. Kopioidaan pupesoft.sh tiedosto cr
     chmod 700 /etc/cron.daily/pupesoft.sh
 
     mkdir -p /home/devlab/backup/yhtio-backup
-    chown -R devlab:devlab /home/devlab
-    chmod -R 700 /home/devlab
+    chown -R devlab:devlab /home/devlab/backup
+    chmod -R 700 /home/devlab/backup
 
     mkdir -p /home/verkkolaskut/ok /home/verkkolaskut/orig /home/verkkolaskut/error /home/verkkolaskut/reject
     chown -R root:apache /home/verkkolaskut
