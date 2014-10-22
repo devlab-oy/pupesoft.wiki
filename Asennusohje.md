@@ -286,7 +286,7 @@ Asennetaan ruby:
     rbenv install 2.1.1
     rbenv global 2.1.1
 
-Asennetaan rails + bundler:
+Asennetaan rails + bundler (vastaa gem update kyselyihin Yes):
 
     source ~/.bash_profile
     gem update --system
@@ -388,7 +388,7 @@ Luodaan ohjelman vaatima envinronment tiedosto:
 
     nano /home/devlab/pupenext/.env
 
-Kopioi seuraava teksti salasanat.php tiedostoon ja anna muuttujille asennukseesi sopivat arvot.
+Kopioi seuraava teksti .env tiedostoon ja anna muuttujille asennukseesi sopivat arvot.
 
 ```ruby
 # Pastea tämän muuttujan arvoksi generoimase secret 'salt'
