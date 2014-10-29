@@ -445,6 +445,15 @@ BACKUPPASS="pupe1"
 BACKUPSAVEDAYS="30"
 ```
 
+Verkkolaskujen lähetys tehdään tunnin välein. Luodaan tiedosto /etc/cron.hourly-kansioon
+
+    nano /etc/cron.hourly/verkkolasku_send.sh
+
+ja lisätään seuraavat rivit tiedostoon:
+
+    #!/bin/bash
+    php /home/devlab/pupesoft/verkkolasku_resend.php
+
 Lisätään Apache SSL tiedosto:
 
     nano /etc/httpd/conf.d/apache-ssl.conf
