@@ -539,9 +539,9 @@ Pääset sisään järjestelmään sisään osoitteesta **https://palvelin.devla
 
 ## [Pupesoftin päivitys](#pupesoftin-paivitys)
 
-Pupesoftin voit päivittää uusimpaan versioon komentoriviltä devlab -käyttäjänä:
+Pupesoftin voit päivittää uusimpaan versioon komentoriviltä devlab -käyttäjänä komennolla:
 
-    bash /home/devlab/pupesoft/svn-pupeen.sh && bash /home/devlab/pupenext/update.sh
+    bash /home/devlab/pupesoft/update-pupesoft.sh
 
 ## [MySQL Replikoinnin Asennus](#mysql-replikoinnin-asennus)
 
