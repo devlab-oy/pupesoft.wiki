@@ -410,7 +410,7 @@ Hoidetaan tiedostojen oikeudet kuntoon:
 
 Haetaan tarvittavat gemit:
 
-    bash /home/devlab/pupenext/update.sh autopupe
+    bash /home/devlab/pupesoft/update-pupesoft.sh bundle
 
 **HUOM! Kirjaudu sisään root -käyttäjänä.**
 
