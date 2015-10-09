@@ -289,8 +289,8 @@ Asennetaan rbenv:
 Asennetaan ruby:
 
     source ~/.bash_profile
-    rbenv install 2.1.1
-    rbenv global 2.1.1
+    rbenv install 2.2.3
+    rbenv global 2.2.3
 
 Asennetaan rails + bundler (vastaa gem update kyselyihin Yes):
 
