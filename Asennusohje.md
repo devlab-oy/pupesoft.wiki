@@ -31,8 +31,9 @@ Asennetaan tarvittavat paketit
     ncftp mcrypt php-mcrypt ghostscript s3cmd php-devel gcc make \
     recode foomatic hpijs hplip ruby rubygems ruby-devel apr-devel \
     apr-util-devel curl-devel gcc gcc-c++ git httpd-devel \
-    ImageMagick-devel libxml2-devel libxslt-devel memcached mysql-devel \
-    openssl-devel python-devel readline-devel sqlite-devel redis
+    ImageMagick-devel libffi-devel libxml2-devel libxslt-devel memcached \
+    mysql-devel openssl-devel python-devel readline-devel sqlite-devel \
+    redis patch
 
 Laitetaan oikea Timezone koneelle
 
