@@ -272,6 +272,12 @@ Anacron poistetaan käytöstä siten, että /etc/anacrontab tiedostosta poisteta
     echo -n > /etc/cron.d/0hourly
     echo -n > /etc/cron.d/anacron
 
+Tehdään asennukselle oma käyttäjä devlab ja lisätään se sshers ja sudoers grouppeihin.
+
+    useradd devlab
+    passwd devlab
+    usermod -a -G sshers,sudoers devlab
+
 **HUOM! Kirjaudu sisään devlab -käyttäjänä.**
 
 Asennetaan rbenv:
@@ -297,7 +303,7 @@ Asennetaan rails + bundler (vastaa gem update kyselyihin Yes):
 
 Asennetaan passenger:
 
-    gem install passenger -v 4.0.38
+    gem install passenger
     rbenv rehash
     passenger-install-apache2-module --languages 'ruby' --auto
 
@@ -307,7 +313,9 @@ Tehdään passenger.conf tiedosto:
 
     nano /etc/httpd/conf.d/passenger.conf
 
-Laitetaan tiedostoon tiedot (jotka lukee passenger-install-apache2-module komennon lopuksi):
+Laitetaan tiedostoon tiedot, jotka lukee passenger-install-apache2-module komennon lopuksi. Alla esimerkki.
+
+**HUOM! ÄLÄ kopioi tietoja tästä alta, koska versionumerosi voi olla eri. Tämä on vain esimerkki.**
 
     LoadModule passenger_module /home/devlab/.rbenv/versions/2.1.1/lib/ruby/gems/2.1.0/gems/passenger-4.0.38/buildout/apache2/mod_passenger.so
     <IfModule mod_passenger.c>
@@ -318,14 +326,6 @@ Laitetaan tiedostoon tiedot (jotka lukee passenger-install-apache2-module komenn
 Nyt olemme saaneet ympäristön onnistuneesti asennettua!
 
 ## [Pupesoft](#pupesoft)
-
-**HUOM! Kirjaudu sisään root -käyttäjänä.**
-
-Tehdään asennukselle oma käyttäjä devlab ja lisätään se sshers ja sudoers grouppeihin. Tehdään asennus kuitekin loppuun root-käyttäjällä.
-
-    useradd devlab
-    passwd devlab
-    usermod -a -G sshers,sudoers devlab
 
 **HUOM! Kirjaudu sisään devlab -käyttäjänä.**
 
@@ -338,10 +338,6 @@ Haetaan uusin versio Pupesoftista. Komentoriviltä:
 Haetaan referenssitietokanta sekä alkudata:
 
     curl -O http://api.devlab.fi/referenssitietokantakuvaus.sql -O http://api.devlab.fi/referenssidata.sql
-
-Alkudata luo sinulle demo-yrityksen. Mikäli haluat muuttaa yrityksen tunnusta alkudatasta onnistuu se helposti sed-komennolla komentoriviltä:
-
-    sed -i "s|'demo'|'joni'|g" referenssidata.sql
 
 Luetaan tietokannan kuvaus sekä alkudata sisään tietokantaan:
 
@@ -489,10 +485,10 @@ Laitetaan tiedostoon rivit:
     CustomLog    /var/log/httpd/pupesoft_access_log combined
     ErrorLog     /var/log/httpd/pupesoft_error_log
 
-    # Jos käytät omia sertifikaatteja, anna niiden tiedot kuten alla
-    # SSLCertificateFile     /etc/ssl/certs/devlab.fi.crt
-    # SSLCertificateKeyFile  /etc/ssl/certs/devlab.fi.key
-    # SSLCACertificateFile   /etc/ssl/certs/gd_bundle.crt
+    # Korvaa sertifikaattitiedostot omilla SSL sertifikaateilla
+    SSLCertificateFile     /etc/ssl/certs/devlab.fi.crt
+    SSLCertificateKeyFile  /etc/ssl/certs/devlab.fi.key
+    SSLCACertificateFile   /etc/ssl/certs/gd_bundle.crt
 
     <Directory "/home/devlab/pupesoft">
         AuthName Pupesoft
