@@ -1,4 +1,4 @@
-Asennusohjeet ovat CentOS 6.5 Linux jakelulle. Kattavat asennusohjeet löytyvät [Red Hat:in sivuilta](https://access.redhat.com/site/documentation/en-US/Red_Hat_Enterprise_Linux/6/html/Installation_Guide/index.html). Suosittelemme, että asennus tehdään käyttäen 64-bittistä netinstall [asennusmediaa](http://www.nic.funet.fi/pub/Linux/INSTALL/Centos/6.5/isos/x86_64/) ja minimiasennusta.
+Asennusohjeet ovat CentOS 6.7 Linux jakelulle. Kattavat asennusohjeet löytyvät [Red Hat:in sivuilta](https://access.redhat.com/site/documentation/en-US/Red_Hat_Enterprise_Linux/6/html/Installation_Guide/index.html). Suosittelemme, että asennus tehdään käyttäen 64-bittistä netinstall [asennusmediaa](http://www.nic.funet.fi/pub/Linux/INSTALL/Centos/6.5/isos/x86_64/) ja minimiasennusta.
 
 ---
 
