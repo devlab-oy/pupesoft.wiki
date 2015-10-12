@@ -234,7 +234,7 @@ Annetaan seuraavat komennot
 ```sql
 create database pupesoft default character set latin1;
 grant all on pupesoft.* to 'pupesoft'@'localhost' identified by 'salasana';
-grant reload, replication client on *.* to 'pupesoft'@'localhost' identified by 'salasana';
+grant super, reload, replication client on *.* to 'pupesoft'@'localhost' identified by 'salasana';
 flush privileges;
 exit
 ```
