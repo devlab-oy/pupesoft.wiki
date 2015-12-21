@@ -361,10 +361,10 @@ $dbuser  = 'mysqlkayttaja';
 $dbpass  = 'mysqlsalasana';
 $dbkanta = 'pupesoft';
 
-$palvelin = 'http://www.palvelin.com/pupesoft/';
+$palvelin = 'http://www.palvelin.com/';
 
 if (isset($_SERVER['SERVER_PORT']) and $_SERVER['SERVER_PORT'] == '443') {
-  $palvelin = 'https://www.palvelin.com/pupesoft/';
+  $palvelin = 'https://www.palvelin.com/';
 }
 ```
 
