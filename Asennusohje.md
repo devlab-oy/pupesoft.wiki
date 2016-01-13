@@ -49,7 +49,7 @@ Asennetaan PHP stats -kirjasto.
     pecl install stats
     echo "extension=stats.so" > /etc/php.d/stats.ini
 
-Asennetaan prawn -kirjato.
+Asennetaan prawn -kirjasto.
 
     gem update -d --system
     gem update -N
