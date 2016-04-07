@@ -46,7 +46,7 @@ Jos käytössä on Windowsjako-tulostimia, niin tarvitsemme myös Samba paketit
 Asennetaan PHP stats -kirjasto.
 
     pecl channel-update pecl.php.net
-    pecl install stats
+    pecl install stats-1.0.3
     echo "extension=stats.so" > /etc/php.d/stats.ini
 
 Asennetaan prawn -kirjasto.
