@@ -285,7 +285,7 @@ Asennetaan rbenv:
 
     git clone https://github.com/sstephenson/rbenv.git /home/devlab/.rbenv
     git clone https://github.com/sstephenson/ruby-build.git /home/devlab/.rbenv/plugins/ruby-build
-    curl --silent -L https://raw.githubusercontent.com/jonikanerva/dotfiles/master/devlab-rails.sh | bash
+    curl --silent -L https://raw.githubusercontent.com/devlab-oy/dotfiles/master/devlab-rails.sh | bash
 
 Asennetaan ruby:
 
