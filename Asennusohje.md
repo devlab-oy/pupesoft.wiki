@@ -338,7 +338,7 @@ Haetaan uusin versio Pupesoftista. Komentoriviltä:
 
 Haetaan referenssitietokanta sekä alkudata:
 
-    curl -O http://api.devlab.fi/referenssitietokantakuvaus.sql -O http://api.devlab.fi/referenssidata.sql
+    curl -O http://pupeapi.sprintit.fi/referenssitietokantakuvaus.sql -O http://pupeapi.sprintit.fi/referenssidata.sql
 
 Luetaan tietokannan kuvaus sekä alkudata sisään tietokantaan:
 
