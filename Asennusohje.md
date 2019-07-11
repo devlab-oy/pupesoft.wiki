@@ -641,8 +641,8 @@ grant replication client on *.* to 'pupesoft_slave'@'pupe_hostname' identified b
 
 Aluksi hommataan vastaanottajan public-key. Tässä tapauksessa ascii muotoinen tekstitiedosto testkey.ascii ja key.ascii.
 
-    wget http://api.devlab.fi/testkey.ascii
-    wget http://api.devlab.fi/key.ascii
+    wget http://pupeapi.sprintit.fi/testkey.ascii
+    wget http://pupeapi.sprintit.fi/key.ascii
 
 Importataan avain keyringiin kirjoittamalla roottina:
 
